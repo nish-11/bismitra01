@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="marigoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F5D97A"/>
+      <stop offset="50%" style="stop-color:#E8A317"/>
+      <stop offset="100%" style="stop-color:#D49315"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7A9B63"/>
+      <stop offset="100%" style="stop-color:#4F6F3A"/>
+    </linearGradient>
+    <linearGradient id="stringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#B58A43"/>
+      <stop offset="100%" style="stop-color:#A07838"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main string line -->
+  <path d="M0,80 Q300,60 600,80 Q900,100 1200,80" fill="none" stroke="url(#stringGrad)" stroke-width="3" opacity="0.8"/>
+
+  <!-- Marigold flowers and leaves alternating -->
+  <g fill="none">
+    <!-- Flower 1 -->
+    <g transform="translate(60, 70)">
+      <circle cx="0" cy="0" r="18" fill="url(#marigoldGrad)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="12" fill="#F5D97A" opacity="0.7"/>
+      <circle cx="0" cy="0" r="6" fill="#E8A317" opacity="0.9"/>
+      <!-- Petals -->
+      <ellipse cx="-12" cy="-8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="12" cy="-8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="-12" cy="8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="12" cy="8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="0" cy="-14" rx="5" ry="8" fill="url(#marigoldGrad)"/>
+      <ellipse cx="0" cy="14" rx="5" ry="8" fill="url(#marigoldGrad)"/>
+      <ellipse cx="-14" cy="0" rx="8" ry="5" fill="url(#marigoldGrad)"/>
+      <ellipse cx="14" cy="0" rx="8" ry="5" fill="url(#marigoldGrad)"/>
+    </g>
+
+    <!-- Leaf 1 -->
+    <g transform="translate(180, 75)">
+      <path d="M0,0 Q-15,-20 -20,-30 Q-10,-20 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <path d="M0,0 Q15,-20 20,-30 Q10,-20 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <line x1="0" y1="0" x2="0" y2="-30" stroke="#4F6F3A" stroke-width="1.5" opacity="0.6"/>
+    </g>
+
+    <!-- Flower 2 -->
+    <g transform="translate(300, 65)">
+      <circle cx="0" cy="0" r="16" fill="url(#marigoldGrad)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="10" fill="#F5D97A" opacity="0.7"/>
+      <circle cx="0" cy="0" r="5" fill="#E8A317" opacity="0.9"/>
+      <ellipse cx="-10" cy="-7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="10" cy="-7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="-10" cy="7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="10" cy="7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="0" cy="-12" rx="4" ry="7" fill="url(#marigoldGrad)"/>
+      <ellipse cx="0" cy="12" rx="4" ry="7" fill="url(#marigoldGrad)"/>
+      <ellipse cx="-12" cy="0" rx="7" ry="4" fill="url(#marigoldGrad)"/>
+      <ellipse cx="12" cy="0" rx="7" ry="4" fill="url(#marigoldGrad)"/>
+    </g>
+
+    <!-- Leaf 2 -->
+    <g transform="translate(420, 72)">
+      <path d="M0,0 Q-12,-16 -16,-24 Q-8,-16 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <path d="M0,0 Q12,-16 16,-24 Q8,-16 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <line x1="0" y1="0" x2="0" y2="-24" stroke="#4F6F3A" stroke-width="1.5" opacity="0.6"/>
+    </g>
+
+    <!-- Flower 3 -->
+    <g transform="translate(540, 70)">
+      <circle cx="0" cy="0" r="18" fill="url(#marigoldGrad)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="12" fill="#F5D97A" opacity="0.7"/>
+      <circle cx="0" cy="0" r="6" fill="#E8A317" opacity="0.9"/>
+      <ellipse cx="-12" cy="-8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="12" cy="-8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="-12" cy="8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="12" cy="8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="0" cy="-14" rx="5" ry="8" fill="url(#marigoldGrad)"/>
+      <ellipse cx="0" cy="14" rx="5" ry="8" fill="url(#marigoldGrad)"/>
+      <ellipse cx="-14" cy="0" rx="8" ry="5" fill="url(#marigoldGrad)"/>
+      <ellipse cx="14" cy="0" rx="8" ry="5" fill="url(#marigoldGrad)"/>
+    </g>
+
+    <!-- Leaf 3 -->
+    <g transform="translate(660, 75)">
+      <path d="M0,0 Q-15,-20 -20,-30 Q-10,-20 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <path d="M0,0 Q15,-20 20,-30 Q10,-20 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <line x1="0" y1="0" x2="0" y2="-30" stroke="#4F6F3A" stroke-width="1.5" opacity="0.6"/>
+    </g>
+
+    <!-- Flower 4 -->
+    <g transform="translate(780, 65)">
+      <circle cx="0" cy="0" r="16" fill="url(#marigoldGrad)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="10" fill="#F5D97A" opacity="0.7"/>
+      <circle cx="0" cy="0" r="5" fill="#E8A317" opacity="0.9"/>
+      <ellipse cx="-10" cy="-7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="10" cy="-7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="-10" cy="7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="10" cy="7" rx="5" ry="9" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="0" cy="-12" rx="4" ry="7" fill="url(#marigoldGrad)"/>
+      <ellipse cx="0" cy="12" rx="4" ry="7" fill="url(#marigoldGrad)"/>
+      <ellipse cx="-12" cy="0" rx="7" ry="4" fill="url(#marigoldGrad)"/>
+      <ellipse cx="12" cy="0" rx="7" ry="4" fill="url(#marigoldGrad)"/>
+    </g>
+
+    <!-- Leaf 4 -->
+    <g transform="translate(900, 72)">
+      <path d="M0,0 Q-12,-16 -16,-24 Q-8,-16 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <path d="M0,0 Q12,-16 16,-24 Q8,-16 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <line x1="0" y1="0" x2="0" y2="-24" stroke="#4F6F3A" stroke-width="1.5" opacity="0.6"/>
+    </g>
+
+    <!-- Flower 5 -->
+    <g transform="translate(1020, 70)">
+      <circle cx="0" cy="0" r="18" fill="url(#marigoldGrad)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="12" fill="#F5D97A" opacity="0.7"/>
+      <circle cx="0" cy="0" r="6" fill="#E8A317" opacity="0.9"/>
+      <ellipse cx="-12" cy="-8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="12" cy="-8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="-12" cy="8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(45)"/>
+      <ellipse cx="12" cy="8" rx="6" ry="10" fill="url(#marigoldGrad)" transform="rotate(-45)"/>
+      <ellipse cx="0" cy="-14" rx="5" ry="8" fill="url(#marigoldGrad)"/>
+      <ellipse cx="0" cy="14" rx="5" ry="8" fill="url(#marigoldGrad)"/>
+      <ellipse cx="-14" cy="0" rx="8" ry="5" fill="url(#marigoldGrad)"/>
+      <ellipse cx="14" cy="0" rx="8" ry="5" fill="url(#marigoldGrad)"/>
+    </g>
+
+    <!-- Leaf 5 -->
+    <g transform="translate(1140, 75)">
+      <path d="M0,0 Q-15,-20 -20,-30 Q-10,-20 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <path d="M0,0 Q15,-20 20,-30 Q10,-20 0,0 Z" fill="url(#leafGrad)" opacity="0.8"/>
+      <line x1="0" y1="0" x2="0" y2="-30" stroke="#4F6F3A" stroke-width="1.5" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- Small decorative beads on string -->
+  <g fill="#B58A43" opacity="0.6">
+    <circle cx="120" cy="78" r="3"/>
+    <circle cx="240" cy="80" r="3"/>
+    <circle cx="360" cy="75" r="3"/>
+    <circle cx="480" cy="78" r="3"/>
+    <circle cx="600" cy="78" r="3"/>
+    <circle cx="720" cy="75" r="3"/>
+    <circle cx="840" cy="78" r="3"/>
+    <circle cx="960" cy="75" r="3"/>
+    <circle cx="1080" cy="78" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none">
+  <defs>
+    <style>
+      .warli { stroke: #2B3A67; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .accent { fill: #E8A317; }
+    </style>
+  </defs>
+  <!-- Standard document scene: book/document, person reading, IS mark -->
+  <g class="warli">
+    <!-- Large open book/document -->
+    <path d="M40 130 L40 30 Q40 20 50 20 L150 20 Q160 20 160 30 L160 130" fill="#FBF4E4" stroke="#2B3A67" stroke-width="2"/>
+    <path d="M100 30 L100 130" stroke-width="1.5" opacity="0.5"/> <!-- Center fold -->
+    <!-- Text lines on left page -->
+    <g opacity="0.4" stroke-width="1">
+      <path d="M55 45 L135 45"/>
+      <path d="M55 55 L125 55"/>
+      <path d="M55 65 L140 65"/>
+      <path d="M55 75 L130 75"/>
+      <path d="M55 85 L110 85"/>
+      <path d="M55 95 L120 95"/>
+      <path d="M55 105 L105 105"/>
+    </g>
+    <!-- IS Mark on right page -->
+    <g transform="translate(110, 50)">
+      <circle cx="0" cy="0" r="25" class="warli"/>
+      <text x="0" y="5" text-anchor="middle" font-family="var(--font-heading)" font-size="16" font-weight="600" fill="#E8A317">IS</text>
+      <text x="0" y="25" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="#2B3A67">MARK</text>
+    </g>
+    <!-- Person reading -->
+    <circle cx="60" cy="15" r="12"/>
+    <path d="M60 27 L60 50"/>
+    <path d="M60 32 L48 42"/>
+    <path d="M60 32 L72 42"/>
+    <path d="M60 50 L52 60"/>
+    <path d="M60 50 L68 60"/>
+    <!-- Reading glasses -->
+    <ellipse cx="56" cy="13" rx="6" ry="4" opacity="0.3"/>
+    <ellipse cx="64" cy="13" rx="6" ry="4" opacity="0.3"/>
+    <path d="M50 13 L44 13" opacity="0.3"/>
+    <path d="M70 13 L76 13" opacity="0.3"/>
+    <!-- Second person (reviewer) -->
+    <circle cx="150" cy="60" r="12"/>
+    <path d="M150 72 L150 95"/>
+    <path d="M150 78 L138 88"/>
+    <path d="M150 78 L162 88"/>
+    <path d="M150 95 L142 110"/>
+    <path d="M150 95 L158 110"/>
+    <!-- Holding pen, marking document -->
+    <path d="M162 88 Q170 85 175 75" stroke-width="1.5"/>
+    <path d="M175 75 L175 65" stroke-width="1.5"/>
+    <circle cx="175" cy="60" r="3" fill="#2B3A67"/>
+    <!-- Stamp on document -->
+    <g transform="translate(110, 110)" opacity="0.6">
+      <circle cx="0" cy="0" r="18" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 2" fill="none"/>
+      <text x="0" y="4" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="#C0392B" font-weight="600">APPROVED</text>
+      <text x="0" y="14" text-anchor="middle" font-family="var(--font-label)" font-size="6" fill="#C0392B">DATE</text>
+    </g>
+    <!-- Clipboard on side -->
+    <rect x="10" y="50" width="25" height="35" rx="2" opacity="0.3"/>
+    <path d="M10 55 L35 55" opacity="0.3"/>
+    <circle cx="22.5" cy="52" r="3" fill="#2B3A67" opacity="0.5"/>
+    <path d="M15 60 L30 60" stroke-width="1" opacity="0.3"/>
+    <path d="M15 70 L30 70" stroke-width="1" opacity="0.3"/>
+    <path d="M15 80 L25 80" stroke-width="1" opacity="0.3"/>
+  </g>
+</svg>

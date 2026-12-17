@@ -2,193 +2,910 @@
 @tailwind components;
 @tailwind utilities;
 
-/* BIS Mitra - Black / Brass / Burgundy Tactile UI */
+/* ========================================
+   BIS-mitra Design Tokens (CSS Variables)
+   ======================================== */
+
 @layer base {
   :root {
-    /* Black / Charcoal Canvas */
-    --background: 30 7% 8%;        /* #171518 */
-    --foreground: 45 20% 92%;      /* Warm off-white */
-    --card: 30 8% 10%;             /* Slightly elevated */
-    --card-foreground: 45 20% 92%;
-    --popover: 30 8% 10%;
-    --popover-foreground: 45 20% 92%;
+    /* Core Palette - Indian Heritage */
+    --color-parchment: #F5F0E3;
+    --color-parchment-dark: #E8E0D0;
+    --color-parchment-light: #FAF6EF;
+    --color-card: #FBF8EF;
+    --color-card-hover: #F5EFE2;
 
-    /* Brass Accents */
-    --primary: 38 57% 62%;         /* #D6AD68 - Brass */
-    --primary-foreground: 30 7% 8%;
-    --primary-hover: 38 57% 55%;
-    --primary-muted: 38 30% 70%;
+    --color-text-primary: #29251F;
+    --color-text-secondary: #81745F;
+    --color-text-muted: #A69A85;
 
-    /* Burgundy Highlights */
-    --accent: 344 56% 34%;         /* #872644 - Burgundy */
-    --accent-foreground: 45 20% 92%;
-    --accent-hover: 344 56% 40%;
-    --accent-muted: 344 30% 50%;
+    --color-gold: #B58A43;
+    --color-gold-hover: #A07838;
+    --color-gold-light: #E8D5B7;
+    --color-gold-pale: #F5ECD8;
 
-    /* Secondary / Muted */
-    --secondary: 30 8% 14%;
-    --secondary-foreground: 45 15% 80%;
-    --muted: 30 8% 14%;
-    --muted-foreground: 30 5% 55%;
+    --color-terracotta: #A75B42;
+    --color-terracotta-hover: #924E3A;
+    --color-terracotta-light: #D4A595;
+    --color-terracotta-pale: #F5E8E4;
 
-    /* Destructive */
-    --destructive: 0 65% 45%;
-    --destructive-foreground: 45 20% 92%;
+    --color-navy: #17294B;
+    --color-navy-hover: #12203A;
+    --color-navy-light: #1E3A5F;
+    --color-navy-pale: #E8EBF0;
 
-    /* Borders & Inputs - Brass-tinted */
-    --border: 38 25% 25%;
-    --input: 38 25% 22%;
-    --ring: 38 57% 62%;
+    --color-border: #D8CCB4;
+    --color-border-light: #E5DDCC;
+    --color-border-dark: #C8BB9F;
+
+    --color-kumkum: #C0392B;
+    --color-leaf: #4F6F3A;
+    --color-turmeric: #E8A317;
+    --color-paper-white: #FFFDF8;
+    --color-paper-warm: #F5EEDC;
+    --color-muted-foreground: #6B5E4B;
+
+    /* SVG Textures & Motifs */
+    --parchment-grain: url('/textures/parchment-grain.svg');
+    --toran: url('/motifs/toran.svg');
+    --floral-motif: url('/motifs/floral-motif.svg');
+    --paisley: url('/motifs/paisley.svg');
+    --mandala: url('/motifs/mandala.svg');
+    --divider-ornamental: url('/motifs/divider-ornamental.svg');
+    --border-traditional: url('/motifs/border-traditional.svg');
+    --diya: url('/motifs/diya.svg');
+
+    /* Warm Paper & Heritage Shadows */
+    --shadow-card: 0 2px 12px -4px rgba(41, 37, 31, 0.08), 0 1px 4px -2px rgba(41, 37, 31, 0.06);
+    --shadow-card-hover: 0 8px 24px -8px rgba(41, 37, 31, 0.12), 0 4px 12px -4px rgba(41, 37, 31, 0.08);
+    --shadow-card-elevated: 0 12px 32px -12px rgba(41, 37, 31, 0.15), 0 6px 16px -6px rgba(41, 37, 31, 0.1);
+    --shadow-stamp: 0 1px 2px rgba(176, 82, 59, 0.3);
+
+    /* Semantic Color Mappings (for shadcn/ui compatibility) */
+    --background: 42 33% 95%;        /* parchment */
+    --foreground: 30 15% 15%;        /* text-primary */
+    --card: 45 30% 98%;              /* card */
+    --card-foreground: 30 15% 15%;
+    --popover: 45 30% 98%;
+    --popover-foreground: 30 15% 15%;
+
+    --primary: 36 55% 45%;           /* gold */
+    --primary-foreground: 45 30% 98%;
+    --primary-hover: 36 55% 40%;
+    --primary-muted: 36 40% 60%;
+
+    --secondary: 215 50% 20%;        /* navy */
+    --secondary-foreground: 45 30% 98%;
+    --secondary-hover: 215 50% 25%;
+
+    --accent: 18 55% 45%;            /* terracotta */
+    --accent-foreground: 45 30% 98%;
+    --accent-hover: 18 55% 40%;
+    --accent-muted: 18 40% 65%;
+
+    --muted: 42 25% 90%;             /* parchment-dark */
+    --muted-foreground: 30 10% 40%;
+
+    --destructive: 12 65% 45%;
+    --destructive-foreground: 45 30% 95%;
+
+    --border: 40 30% 80%;            /* border */
+    --input: 40 30% 85%;
+    --ring: 36 55% 45%;
 
     --radius: 0.5rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-card: 1rem;
+
+    /* Fonts */
+    --font-heading: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-label: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Dark theme (footer only) */
+  .dark {
+    --background: 215 50% 12%;
+    --foreground: 45 30% 95%;
+    --card: 215 50% 14%;
+    --card-foreground: 45 30% 95%;
+    --popover: 215 50% 14%;
+    --popover-foreground: 45 30% 95%;
+    --primary: 36 55% 50%;
+    --primary-foreground: 30 15% 10%;
+    --secondary: 215 30% 20%;
+    --secondary-foreground: 45 30% 95%;
+    --accent: 18 55% 50%;
+    --accent-foreground: 45 30% 95%;
+    --muted: 215 30% 18%;
+    --muted-foreground: 45 15% 65%;
+    --border: 215 30% 22%;
+    --input: 215 30% 20%;
+    --ring: 36 55% 50%;
   }
 }
+
+/* ========================================
+   Base Styles
+   ======================================== */
 
 @layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    @apply scroll-smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(38 30% 12% / 0.4), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 100%, hsl(344 30% 10% / 0.3), transparent);
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "kern" 1;
+    background-color: var(--color-parchment);
+    background-image: var(--parchment-grain);
+    background-repeat: repeat;
     background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Font family utilities */
+  .font-heading { font-family: var(--font-heading); }
+  .font-body { font-family: var(--font-body); }
+  .font-label { font-family: var(--font-label); }
+
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary/30 text-primary-foreground;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-/* Brass-tinted scrollbars */
-@layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Custom scrollbar for citation drawer */
-.citation-drawer::-webkit-scrollbar {
-  width: 8px;
-}
-.citation-drawer::-webkit-scrollbar-track {
-  background: hsl(var(--muted));
-}
-.citation-drawer::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.5);
-  border-radius: 4px;
-  border: 2px solid hsl(var(--muted));
-}
-.citation-drawer::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary));
-}
-
-/* Markdown styling with tactile feel */
-.prose {
-  @apply text-sm leading-relaxed;
-}
-.prose h1 { @apply text-xl font-bold mt-6 mb-3 text-foreground; }
-.prose h2 { @apply text-lg font-semibold mt-5 mb-2 text-foreground; }
-.prose h3 { @apply text-base font-medium mt-4 mb-2 text-foreground; }
-.prose p { @apply mb-3 text-muted-foreground; }
-.prose ul { @apply list-disc list-inside mb-3 space-y-1; }
-.prose ol { @apply list-decimal list-inside mb-3 space-y-1; }
-.prose code { @apply bg-muted px-1.5 py-0.5 rounded text-xs font-mono text-primary; }
-.prose pre { @apply bg-card border border-border p-3 rounded-lg overflow-x-auto mb-3; }
-.prose pre code { @apply bg-transparent p-0 text-xs text-muted-foreground; }
-.prose a { @apply text-primary underline underline-offset-2 hover:text-primary-hover; }
-.prose blockquote { @apply border-l-4 border-primary pl-4 italic text-muted-foreground my-3; }
-.prose table { @apply w-full border-collapse mb-3; }
-.prose th, .prose td { @apply border border-border p-2 text-left text-xs; }
-.prose th { @apply bg-muted font-semibold text-foreground; }
-
-/* Tactile button states */
-.btn-tactile {
-  @apply relative overflow-hidden transition-all duration-200;
-}
-.btn-tactile::before {
-  content: "";
-  @apply absolute inset-0 bg-gradient-to-b from-transparent to-black/20 opacity-0 transition-opacity;
-}
-.btn-tactile:active::before {
-  @apply opacity-100;
-}
-.btn-tactile:focus-visible {
-  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
-}
-
-/* Card elevation */
-.card-elevated {
-  @apply bg-card border border-border/50 shadow-[0_4px_16px_-4px_hsl(0_0%_0%/0.5)];
-}
-
-/* Brass border accent */
-.border-brass {
-  @apply border border-primary/30;
-}
-
-/* Burgundy badge */
-.badge-burgundy {
-  @apply bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded-full text-xs font-medium;
-}
-
-/* Focus styles for accessibility */
-*:focus-visible {
-  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
-}
+/* ========================================
+   Typography
+   ======================================== */
 
 @layer base {
-  * {
-    @apply border-border;
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-medium text-foreground tracking-tight;
   }
+
+  h1 { @apply text-5xl md:text-6xl lg:text-7xl; }
+  h2 { @apply text-4xl md:text-5xl; }
+  h3 { @apply text-3xl md:text-4xl; }
+  h4 { @apply text-2xl md:text-3xl; }
+  h5 { @apply text-xl md:text-2xl; }
+  h6 { @apply text-lg md:text-xl; }
+
+  p { @apply text-base leading-relaxed text-foreground/90; }
+  small { @apply text-xs text-muted-foreground; }
+
+  a { @apply text-primary underline underline-offset-2 hover:text-primary-hover transition-colors; }
+}
+
+/* ========================================
+   Traditional Indian Decorative Elements
+   ======================================== */
+
+/* Toran (Marigold & Leaf Decoration) at Top */
+.toran {
+  @apply relative w-full h-14 md:h-16;
+  background-image: var(--toran);
+  background-position: top center;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  pointer-events: none;
+}
+
+/* Kolam / Rangoli Dividers */
+.divider-kolam {
+  @apply w-full h-6 md:h-8 my-6 md:my-8 border-0;
+  background: url('/motifs/kolam-divider.svg') center/contain no-repeat;
+  opacity: 0.65;
+}
+
+.divider-kolam-subtle {
+  @apply w-full h-4 my-4 border-0;
+  background: url('/motifs/kolam-divider.svg') center/contain no-repeat;
+  opacity: 0.35;
+}
+
+/* Floral Motif */
+.floral-motif {
+  @apply relative pointer-events-none;
+  background: var(--floral-motif) center/contain no-repeat;
+  opacity: 0.15;
+}
+
+.floral-motif-subtle {
+  @apply relative pointer-events-none;
+  background: var(--floral-motif) center/contain no-repeat;
+  opacity: 0.08;
+}
+
+/* Paisley Motif */
+.paisley-motif {
+  @apply relative pointer-events-none;
+  background: var(--paisley) center/contain no-repeat;
+  opacity: 0.12;
+}
+
+/* Mandala Motif */
+.mandala-motif {
+  @apply relative pointer-events-none;
+  background: var(--mandala) center/contain no-repeat;
+  opacity: 0.1;
+}
+
+/* Ornamental Divider */
+.divider-ornamental {
+  @apply w-full h-8 md:h-10 my-8 md:my-12 border-0;
+  background: var(--divider-ornamental) center/contain no-repeat;
+  opacity: 0.6;
+}
+
+.divider-ornamental-subtle {
+  @apply w-full h-6 my-6 border-0;
+  background: var(--divider-ornamental) center/contain no-repeat;
+  opacity: 0.3;
+}
+
+/* Traditional Border */
+.border-traditional {
+  border: 2px solid transparent;
+  border-image: var(--border-traditional) 30 round;
+  border-image-slice: 30;
+}
+
+/* Diya Decoration */
+.diya-decoration {
+  @apply relative;
+  background: var(--diya) center/contain no-repeat;
+  opacity: 0.15;
+}
+
+/* Paper Texture Card */
+.card-heritage {
+  @apply relative overflow-hidden;
+  background-color: var(--color-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-heritage:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-gold-light);
+}
+
+.card-heritage-elevated {
+  @apply card-heritage;
+  box-shadow: var(--shadow-card-elevated);
+}
+
+.card-paper {
+  @apply relative overflow-hidden;
+  background-color: var(--color-card);
+  background-image: var(--parchment-grain);
+  border-radius: 0.75rem 1rem 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-paper:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.aspect-jar {
+  aspect-ratio: 3 / 4;
+}
+
+/* ========================================
+   Bahi-Khata Ruled Ledger Input Box
+   ======================================== */
+.bahi-khata-box {
+  @apply relative overflow-hidden rounded-xl;
+  background-color: #FDF9EE;
+  border: 2px solid #D4B47C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 6px 20px -6px rgba(139, 94, 52, 0.16);
+}
+
+.bahi-khata-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.25rem;
+  width: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(192, 57, 43, 0.65),
+    rgba(192, 57, 43, 0.25) 4px,
+    rgba(192, 57, 43, 0.55) 5px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .bahi-khata-box::before {
+    left: 2.75rem;
+  }
+}
+
+.bahi-khata-ruled {
+  background-color: #FDF9EE;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(181, 138, 67, 0.22) 31px,
+    rgba(181, 138, 67, 0.22) 32px
+  );
+  background-position: 0 8px;
+  line-height: 32px;
+}
+
+.bahi-khata-input {
+  @apply w-full font-body text-base sm:text-lg text-text-primary placeholder:text-text-muted;
+  @apply bg-transparent border border-gold-light/70 rounded-lg;
+  @apply py-2 pr-14 pl-10 sm:pl-12;
+  @apply focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20;
+  background-color: rgba(255, 253, 245, 0.75);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(181, 138, 67, 0.2) 31px,
+    rgba(181, 138, 67, 0.2) 32px
+  );
+  background-position: 0 6px;
+  line-height: 32px;
+}
+
+/* ========================================
+   Suchna Patta (Wooden Notice Board & Parchi)
+   ======================================== */
+.suchna-patta-board {
+  @apply relative rounded-2xl p-5 sm:p-7 md:p-9;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 248, 232, 0.35), transparent 60%),
+    linear-gradient(135deg, #EADBC0 0%, #DFCCA9 50%, #D6BF97 100%);
+  border: 10px solid #6E4726;
+  outline: 2px solid #4E3118;
+  box-shadow:
+    inset 0 2px 12px rgba(78, 49, 24, 0.22),
+    0 14px 32px -12px rgba(41, 37, 31, 0.25);
+}
+
+.parchi-slip {
+  @apply relative bg-[#FFFDF5] border border-border/80;
+  background-image: var(--parchment-grain);
+  border-radius: 0.4rem 0.6rem 0.35rem 0.5rem;
+  box-shadow:
+    0 4px 12px -2px rgba(41, 37, 31, 0.14),
+    0 1px 3px rgba(41, 37, 31, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.parchi-slip:hover {
+  transform: rotate(0deg) translateY(-4px) !important;
+  box-shadow:
+    0 10px 24px -6px rgba(41, 37, 31, 0.2),
+    0 4px 8px -2px rgba(41, 37, 31, 0.1);
+}
+
+.pushpin {
+  @apply absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full z-10;
+  background: radial-gradient(circle at 35% 35%, #E87A6B 0%, #C0392B 65%, #7F2319 100%);
+  border: 1.5px solid #F5D97A;
+  box-shadow: 0 2px 4px rgba(41, 37, 31, 0.35);
+}
+
+/* ========================================
+   Dukaan Shelf (Wooden Plank)
+   ======================================== */
+.dukaan-shelf-plank {
+  @apply relative w-full h-5 sm:h-6 rounded-md;
+  background: linear-gradient(
+    to bottom,
+    #B07D4B 0%,
+    #8B5A2B 35%,
+    #6B421D 85%,
+    #4F2F13 100%
+  );
+  border-top: 2px solid #C89763;
+  box-shadow:
+    0 8px 18px -4px rgba(41, 37, 31, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Section Container */
+.section-heritage {
+  @apply relative overflow-hidden py-14 md:py-20 lg:py-24;
+}
+
+.section-heritage-sm {
+  @apply relative overflow-hidden py-10 md:py-14 lg:py-16;
+}
+
+.container-heritage {
+  @apply w-full max-w-[72rem] mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Page Header */
+.page-header-heritage {
+  @apply mb-12 md:mb-16;
+}
+
+.page-title-heritage {
+  @apply font-heading text-4xl md:text-5xl lg:text-6xl text-foreground;
+}
+
+.page-subtitle-heritage {
+  @apply font-body text-lg md:text-xl text-text-secondary mt-4 max-w-2xl;
+}
+
+.section-label {
+  @apply font-label text-xs md:text-sm font-semibold tracking-widest uppercase text-gold mb-3;
+}
+
+.section-heading {
+  @apply font-heading text-3xl md:text-4xl lg:text-5xl text-foreground mb-2;
+}
+
+.section-description {
+  @apply font-body text-lg md:text-xl text-text-secondary max-w-3xl;
+}
+
+/* ========================================
+   Primitive UI Components
+   ======================================== */
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 font-label font-medium;
+  @apply px-6 py-3 rounded-lg transition-all duration-300;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply min-h-[48px];
+}
+
+.btn-primary {
+  @apply btn bg-navy text-white hover:bg-navy-hover active:bg-navy-light;
+  @apply shadow-[0_2px_8px_rgba(23,41,75,0.2)];
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 16px rgba(23, 41, 75, 0.3);
+}
+
+.btn-secondary {
+  @apply btn bg-gold text-white hover:bg-gold-hover active:bg-gold-light;
+  @apply shadow-[0_2px_8px_rgba(181,138,67,0.2)];
+}
+
+.btn-terracotta {
+  @apply btn bg-terracotta text-white hover:bg-terracotta-hover active:bg-terracotta-light;
+  @apply shadow-[0_2px_8px_rgba(167,91,66,0.2)];
+}
+
+.btn-outline {
+  @apply btn border-2 border-border bg-transparent hover:bg-gold-pale hover:border-gold text-text-primary;
+}
+
+.btn-outline-terracotta {
+  @apply btn border-2 border-terracotta bg-transparent hover:bg-terracotta-pale text-terracotta;
+}
+
+.btn-ghost {
+  @apply btn bg-transparent hover:bg-gold-pale text-text-primary;
+}
+
+.btn-icon {
+  @apply btn p-3;
+}
+
+/* Input */
+.input-heritage {
+  @apply w-full font-body text-lg;
+  @apply px-5 py-4 rounded-lg border-2 border-border bg-card;
+  @apply placeholder:text-text-muted;
+  @apply transition-all duration-300;
+  @apply focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20;
+  @apply disabled:bg-muted disabled:cursor-not-allowed;
+  @apply min-h-[56px];
+}
+
+.input-heritage-error {
+  @apply border-terracotta focus:border-terracotta focus:ring-terracotta/20;
+}
+
+.label-heritage {
+  @apply block font-label text-sm font-medium text-text-primary mb-2;
+}
+
+.hint-heritage {
+  @apply font-body text-sm text-text-secondary mt-1.5;
+}
+
+.input {
+  @apply input-heritage text-base py-3 min-h-[48px];
+}
+
+.select {
+  @apply select-heritage text-base py-3 min-h-[48px];
+}
+
+.label {
+  @apply label-heritage;
+}
+
+.hint {
+  @apply hint-heritage;
+}
+
+.error-text {
+  @apply font-body text-xs text-kumkum mt-1;
+}
+
+/* Select */
+.select-heritage {
+  @apply input-heritage appearance-none pr-12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2381745F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+}
+
+/* Cards */
+.card-stats {
+  @apply card-heritage p-6 md:p-8 text-center;
+}
+
+.card-feature {
+  @apply card-heritage p-6 md:p-8 flex flex-col h-full;
+}
+
+/* Badges */
+.badge-heritage {
+  @apply inline-flex items-center gap-1.5 font-label text-sm px-3 py-1 rounded-full;
+}
+
+.badge-gold { @apply badge-heritage bg-gold-pale text-gold border border-gold-light; }
+.badge-terracotta { @apply badge-heritage bg-terracotta-pale text-terracotta border border-terracotta-light; }
+.badge-navy { @apply badge-heritage bg-navy-pale text-navy border border-navy-light; }
+.badge-leaf { @apply badge-heritage bg-[#E8F0E2] text-[#4F6F3A] border border-[#C8D9B8]; }
+.badge-muted { @apply badge-heritage bg-muted text-muted-foreground; }
+
+/* Rubber Stamp Badges */
+.badge-stamp {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-label font-semibold uppercase tracking-wider;
+  border: 2px dashed;
+  border-radius: 0.375rem;
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.badge-stamp:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: var(--shadow-stamp);
+}
+
+.badge-stamp-mandatory { @apply border-kumkum text-kumkum bg-kumkum-pale; }
+.badge-stamp-gazetted { @apply border-navy text-navy bg-navy-pale; }
+.badge-stamp-checked { @apply border-leaf text-leaf bg-leaf-pale; }
+.badge-stamp-voluntary { @apply border-gold text-gold bg-gold-pale; }
+.badge-stamp-certified { @apply border-terracotta text-terracotta bg-terracotta-pale; }
+
+/* Tabs */
+.tabs-list-heritage {
+  @apply inline-flex items-center gap-1 p-1 bg-gold-pale rounded-xl;
+}
+
+.tabs-trigger-heritage {
+  @apply font-label text-sm px-5 py-2.5 rounded-lg;
+  @apply text-text-secondary hover:text-text-primary;
+  @apply transition-all duration-200;
+  @apply data-[state=active]:bg-card data-[state=active]:text-gold data-[state=active]:shadow-card;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  @apply min-h-[44px];
+}
+
+/* Divider */
+.divider-heritage {
+  @apply w-full border-t border-border/50 my-8;
+}
+
+/* ========================================
+   State Components
+   ======================================== */
+
+/* Loading Skeleton */
+.skeleton {
+  @apply bg-border-light animate-pulse rounded;
+}
+
+.skeleton-heritage {
+  @apply bg-border-light animate-pulse rounded;
+}
+
+.skeleton-text-heritage {
+  @apply skeleton-heritage h-4 w-full;
+}
+
+.skeleton-title-heritage {
+  @apply skeleton-heritage h-6 w-1/2;
+}
+
+.skeleton-card-heritage {
+  @apply card-heritage p-6 animate-pulse;
+}
+
+/* Empty State */
+.empty-state-heritage {
+  @apply flex flex-col items-center justify-center py-16 px-6 text-center;
+}
+
+.empty-state-icon-heritage {
+  @apply w-16 h-16 text-text-muted/50 mb-4;
+}
+
+.empty-state-title-heritage {
+  @apply font-heading text-xl text-foreground mb-2;
+}
+
+.empty-state-text-heritage {
+  @apply font-body text-text-secondary max-w-sm;
+}
+
+/* ========================================
+   Suggestion Chips
+   ======================================== */
+
+.chip-heritage {
+  @apply inline-flex items-center gap-2 font-label text-sm px-4 py-2 rounded-full;
+  @apply bg-card border border-border text-text-primary;
+  @apply hover:bg-gold-pale hover:border-gold hover:text-gold;
+  @apply transition-all duration-200 cursor-pointer;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  @apply min-h-[44px];
+}
+
+/* ========================================
+   Chat Components
+   ======================================== */
+
+.chat-container {
+  @apply flex flex-col h-full bg-card/50 rounded-xl border border-border/50 overflow-hidden;
+}
+
+.chat-messages {
+  @apply flex-1 overflow-y-auto p-6 space-y-6;
+}
+
+.chat-message {
+  @apply flex gap-3 max-w-[85%];
+}
+
+.chat-message-user {
+  @apply self-end flex-row-reverse;
+}
+
+.chat-message-assistant {
+  @apply self-start;
+}
+
+.chat-bubble {
+  @apply px-5 py-3 rounded-2xl;
+  @apply font-body text-base leading-relaxed;
+}
+
+.chat-bubble-user {
+  @apply chat-bubble bg-navy text-white rounded-br-md;
+}
+
+.chat-bubble-assistant {
+  @apply chat-bubble bg-card border border-border rounded-bl-md shadow-card;
+}
+
+.chat-input-area {
+  @apply p-4 border-t border-border/50 bg-parchment/50;
+}
+
+.chat-suggestions {
+  @apply flex flex-wrap gap-2 mb-4;
+}
+
+.chat-suggestion {
+  @apply chip-heritage text-xs px-3 py-1.5;
+}
+
+/* ========================================
+   Citation Drawer
+   ======================================== */
+
+.citation-drawer-heritage {
+  @apply fixed right-0 top-0 h-full w-full md:w-[400px] lg:w-[440px];
+  @apply bg-card border-l border-border shadow-drawer;
+  @apply transform transition-transform duration-300 ease-out;
+  @apply z-50;
+  @apply flex flex-col;
+}
+
+.citation-item-heritage {
+  @apply card-heritage p-4 mb-4;
+}
+
+.citation-source {
+  @apply font-label text-xs font-medium text-gold mb-1;
+}
+
+.citation-text {
+  @apply font-body text-sm text-foreground/90 leading-relaxed;
+}
+
+/* ========================================
+   Disclaimer Banner
+   ======================================== */
+
+.disclaimer-banner-heritage {
+  @apply card-heritage p-4 md:p-6 border border-terracotta/30 bg-terracotta-pale/50;
+}
+
+.disclaimer-title-heritage {
+  @apply font-heading text-sm font-semibold text-terracotta flex items-center gap-2 mb-2;
+}
+
+.disclaimer-text-heritage {
+  @apply font-body text-sm text-text-primary/80 leading-relaxed;
+}
+
+.disclaimer-link-heritage {
+  @apply text-terracotta hover:text-terracotta-hover underline;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.footer-heritage {
+  @apply bg-navy text-[var(--color-parchment-light)];
+  @apply relative overflow-hidden;
+}
+
+.footer-heritage::before {
+  content: "";
+  @apply absolute top-0 left-0 right-0 h-8;
+  background: var(--divider-ornamental) center/contain no-repeat;
+  opacity: 0.15;
+}
+
+.footer-content-heritage {
+  @apply container-heritage py-16 md:py-20 relative z-10;
+}
+
+.footer-grid-heritage {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-12;
+}
+
+.footer-brand-heritage {
+  @apply space-y-4 lg:col-span-2;
+}
+
+.footer-tagline-heritage {
+  @apply font-body text-sm text-parchment-light/70 max-w-xs leading-relaxed;
+}
+
+.footer-links-heritage {
+  @apply space-y-3;
+}
+
+.footer-links-title-heritage {
+  @apply font-heading text-sm font-semibold text-parchment-light mb-3;
+}
+
+.footer-link-heritage {
+  @apply font-body text-sm text-parchment-light/70 hover:text-parchment-light transition-colors block;
+}
+
+.footer-bottom-heritage {
+  @apply mt-12 pt-8 border-t border-white/10;
+  @apply flex flex-col md:flex-row items-center justify-between gap-4;
+}
+
+.footer-copyright-heritage {
+  @apply font-body text-sm text-parchment-light/50;
+}
+
+.footer-social-heritage {
+  @apply flex items-center gap-4;
+}
+
+.footer-social-link-heritage {
+  @apply text-parchment-light/50 hover:text-parchment-light transition-colors;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+.animate-in { animation: fadeIn 0.4s ease-out; }
+.animate-slide-up { animation: slideUp 0.5s ease-out; }
+
+/* Text gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-terracotta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-navy {
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-terracotta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  .no-print { display: none !important; }
+
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    background: white !important;
+    background-image: none !important;
   }
-}
 
-@layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .card-heritage {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    border-radius: 0.5rem !important;
+    break-inside: avoid;
   }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+
+  .citation-drawer-heritage {
+    display: none !important;
   }
-}
 
-/* Custom scrollbar for citation drawer */
-.citation-drawer::-webkit-scrollbar {
-  width: 6px;
-}
-.citation-drawer::-webkit-scrollbar-track {
-  background: transparent;
-}
-.citation-drawer::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
-  border-radius: 3px;
-}
-.citation-drawer::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
-}
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
 
-/* Markdown styling */
-.prose {
-  @apply text-sm leading-relaxed;
+  .btn { display: none !important; }
 }
-.prose h1 { @apply text-xl font-bold mt-6 mb-3; }
-.prose h2 { @apply text-lg font-semibold mt-5 mb-2; }
-.prose h3 { @apply text-base font-medium mt-4 mb-2; }
-.prose p { @apply mb-3; }
-.prose ul { @apply list-disc list-inside mb-3 space-y-1; }
-.prose ol { @apply list-decimal list-inside mb-3 space-y-1; }
-.prose code { @apply bg-muted px-1.5 py-0.5 rounded text-xs font-mono; }
-.prose pre { @apply bg-muted p-3 rounded-lg overflow-x-auto mb-3; }
-.prose pre code { @apply bg-transparent p-0 text-xs; }
-.prose a { @apply text-primary underline underline-offset-2; }
-.prose blockquote { @apply border-l-4 border-primary pl-4 italic text-muted-foreground my-3; }
-.prose table { @apply w-full border-collapse mb-3; }
-.prose th, .prose td { @apply border border-border p-2 text-left text-xs; }
-.prose th { @apply bg-muted font-semibold; }

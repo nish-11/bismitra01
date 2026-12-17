@@ -1,43 +1,58 @@
 "use client";
 
-import * as React from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-interface TabsProps {
-  value: string;
-  onValueChange: (value: string) => void;
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface TabsChildProps {
+interface TabsContextValue {
   value: string;
   onValueChange: (value: string) => void;
 }
 
-export function Tabs({ value, onValueChange, children, className }: TabsProps) {
+const TabsContext = createContext<TabsContextValue | null>(null);
+
+function useTabsContext() {
+  const context = useContext(TabsContext);
+  if (!context) {
+    throw new Error("Tabs components must be used within TabsRoot");
+  }
+  return context;
+}
+
+interface TabsRootProps {
+  value: string;
+  onValueChange: (value: string) => void;
+  children: ReactNode;
+  defaultValue?: string;
+  orientation?: "horizontal" | "vertical";
+}
+
+export function TabsRoot({ value, onValueChange, children, defaultValue, orientation = "horizontal" }: TabsRootProps) {
+  const [activeValue, setActiveValue] = useState(value || defaultValue || "");
+
+  const handleValueChange = (newValue: string) => {
+    setActiveValue(newValue);
+    onValueChange(newValue);
+  };
+
   return (
-    <div className={cn("w-full", className)}>
-      {React.Children.map(children, (child) => {
-        if (React.isValidElement<TabsChildProps>(child)) {
-          return React.cloneElement(child, { value, onValueChange });
-        }
-        return child;
-      })}
-    </div>
+    <TabsContext.Provider value={{ value: activeValue, onValueChange: handleValueChange }}>
+      <div data-orientation={orientation}>{children}</div>
+    </TabsContext.Provider>
   );
 }
 
 interface TabsListProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }
 
 export function TabsList({ children, className }: TabsListProps) {
   return (
     <div
+      role="tablist"
+      aria-orientation="horizontal"
       className={cn(
-        "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+        "inline-flex items-center gap-1 p-1 bg-muted rounded-xl",
         className
       )}
     >
@@ -48,30 +63,32 @@ export function TabsList({ children, className }: TabsListProps) {
 
 interface TabsTriggerProps {
   value: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   disabled?: boolean;
 }
 
-export function TabsTrigger({
-  value,
-  children,
-  className,
-  disabled,
-}: TabsTriggerProps) {
-  const context = React.useContext(TabsContext);
-  const isActive = context?.value === value;
+export function TabsTrigger({ value, children, className, disabled }: TabsTriggerProps) {
+  const { value: activeValue, onValueChange } = useTabsContext();
+  const isActive = activeValue === value;
 
   return (
     <button
-      type="button"
+      role="tab"
+      aria-selected={isActive}
+      aria-controls={`tabs-panel-${value}`}
+      id={`tabs-trigger-${value}`}
+      tabIndex={isActive ? 0 : -1}
       disabled={disabled}
-      onClick={() => context?.onValueChange(value)}
+      onClick={() => !disabled && onValueChange(value)}
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-        isActive
-          ? "bg-background text-foreground shadow-sm"
-          : "hover:bg-accent hover:text-accent-foreground",
+        "font-label text-sm px-4 py-2 rounded-lg",
+        "text-muted-foreground hover:text-foreground",
+        "transition-all duration-200",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+        "min-h-[44px] min-w-[44px]",
+        isActive && "bg-paper-white text-primary shadow-card",
+        disabled && "opacity-50 cursor-not-allowed",
         className
       )}
     >
@@ -82,30 +99,24 @@ export function TabsTrigger({
 
 interface TabsContentProps {
   value: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }
 
 export function TabsContent({ value, children, className }: TabsContentProps) {
-  const context = React.useContext(TabsContext);
-  const isActive = context?.value === value;
+  const { value: activeValue } = useTabsContext();
+  const isActive = activeValue === value;
 
   if (!isActive) return null;
 
   return (
-    <div className={cn("mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", className)}>
+    <div
+      role="tabpanel"
+      id={`tabs-panel-${value}`}
+      aria-labelledby={`tabs-trigger-${value}`}
+      className={cn("animate-fade-in", className)}
+    >
       {children}
     </div>
   );
 }
-
-// Context for Tabs
-const TabsContext = React.createContext<{
-  value: string;
-  onValueChange: (value: string) => void;
-} | null>(null);
-
-Tabs.displayName = "Tabs";
-TabsList.displayName = "TabsList";
-TabsTrigger.displayName = "TabsTrigger";
-TabsContent.displayName = "TabsContent";

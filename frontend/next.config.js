@@ -3,7 +3,11 @@ const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
   images: {
-    domains: ["www.bis.gov.in", "manakonline.bis.gov.in", "www.biscare.gov.in"],
+    remotePatterns: [
+      { protocol: "https", hostname: "www.bis.gov.in" },
+      { protocol: "https", hostname: "manakonline.bis.gov.in" },
+      { protocol: "https", hostname: "www.biscare.gov.in" },
+    ],
   },
   async rewrites() {
     return [

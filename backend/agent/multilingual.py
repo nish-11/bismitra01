@@ -3,6 +3,7 @@ BIS Mitra - Multilingual Module
 Language detection and translation with provider abstraction
 """
 import os
+import re
 from abc import ABC, abstractmethod
 from typing import Optional, Dict, List, Any, Tuple
 from dataclasses import dataclass
@@ -13,12 +14,58 @@ from backend.config import settings
 
 
 class SupportedLanguage(str, Enum):
-    """Supported languages for BIS Mitra."""
+    """Supported languages for BIS Mitra (all 22 scheduled Indian languages + English)."""
     ENGLISH = "en"
     HINDI = "hi"
-    TAMIL = "ta"
+    ASSAMESE = "as"
     BENGALI = "bn"
+    BODO = "brx"
+    DOGRI = "doi"
+    GUJARATI = "gu"
+    KANNADA = "kn"
+    KASHMIRI = "ks"
+    KONKANI = "kok"
+    MAITHILI = "mai"
+    MALAYALAM = "ml"
+    MANIPURI = "mni"
     MARATHI = "mr"
+    NEPALI = "ne"
+    ODIA = "or"
+    PUNJABI = "pa"
+    SANSKRIT = "sa"
+    SANTALI = "sat"
+    SINDHI = "sd"
+    TAMIL = "ta"
+    TELUGU = "te"
+    URDU = "ur"
+
+
+_BIS_TERM_PATTERN = re.compile(
+    r"\b(?:IS(?:/ISO)?\s*\d+(?:[-:]\d+)*(?:\s*\([^)]+\))?|QCO|HUID|CRS|ISI|FMCS|NABL|MANAS)\b|https?://[^\s]+",
+    re.IGNORECASE,
+)
+
+
+def _mask_bis_terms(text: str) -> Tuple[str, Dict[str, str]]:
+    """Replace BIS standard codes, identifiers, and URLs with placeholders before translation."""
+    replacements: Dict[str, str] = {}
+    counter = 0
+
+    def _replace(match: re.Match) -> str:
+        nonlocal counter
+        token = f"__BIS_TERM_{counter}__"
+        replacements[token] = match.group(0)
+        counter += 1
+        return token
+
+    return _BIS_TERM_PATTERN.sub(_replace, text), replacements
+
+
+def _unmask_bis_terms(text: str, replacements: Dict[str, str]) -> str:
+    """Restore protected BIS standard codes, identifiers, and URLs after translation."""
+    for token, original in replacements.items():
+        text = text.replace(token, original)
+    return text
 
 
 LANGUAGE_NAMES = {
@@ -143,25 +190,10 @@ class LLMTranslationProvider(TranslationProvider):
 
 
 class BhashiniTranslationProvider(TranslationProvider):
-    """Translation using Bhashini API."""
+    """Translation using Bhashini Dhruva API via backend.services.bhashini."""
 
-    def __init__(
-        self,
-        api_key: Optional[str] = None,
-        user_id: Optional[str] = None,
-        base_url: str = "https://api.bhashini.gov.in",
-    ):
-        self.api_key = api_key or settings.bhashini_api_key
-        self.user_id = user_id or settings.bhashini_user_id
-        self.base_url = base_url
-        self._session = None
-
-    async def _get_session(self):
-        """Get aiohttp session."""
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession()
-        return self._session
+    def __init__(self):
+        self._cache: Dict[Tuple[str, str, str], str] = {}
 
     async def translate(
         self,
@@ -169,77 +201,67 @@ class BhashiniTranslationProvider(TranslationProvider):
         target_language: str,
         source_language: Optional[str] = None,
     ) -> TranslationResult:
-        """Translate using Bhashini API."""
-        if not self.api_key or not self.user_id:
+        """Translate using Bhashini Dhruva service with term protection and caching."""
+        from backend.services.bhashini import get_bhashini_service
+
+        service = get_bhashini_service()
+        src = source_language or "en"
+        if src == target_language:
             return TranslationResult(
                 source_text=text,
                 translated_text=text,
-                source_language=source_language or "auto",
+                source_language=src,
+                target_language=target_language,
+                provider="identity",
+                confidence=1.0,
+            )
+
+        if not service.is_configured:
+            return TranslationResult(
+                source_text=text,
+                translated_text=text,
+                source_language=src,
                 target_language=target_language,
                 provider="bhashini_unconfigured",
                 confidence=0.0,
             )
 
-        # Map language codes to Bhashini format
-        lang_map = {
-            "en": "eng",
-            "hi": "hin",
-            "ta": "tam",
-            "bn": "ben",
-            "mr": "mar",
-        }
+        cache_key = (src, target_language, text)
+        if cache_key in self._cache:
+            return TranslationResult(
+                source_text=text,
+                translated_text=self._cache[cache_key],
+                source_language=src,
+                target_language=target_language,
+                provider="bhashini_cache",
+                confidence=0.95,
+            )
 
-        source_lang = lang_map.get(source_language or "en", "eng")
-        target_lang = lang_map.get(target_language, "eng")
-
+        masked_text, replacements = _mask_bis_terms(text)
         try:
-            session = await self._get_session()
-            headers = {
-                "Authorization": self.api_key,
-                "Content-Type": "application/json",
-            }
-
-            payload = {
-                "pipelineTasks": [{
-                    "taskType": "translation",
-                    "config": {
-                        "language": {
-                            "sourceLanguage": source_lang,
-                            "targetLanguage": target_lang,
-                        },
-                        "serviceId": "ai4bharat/indictrans-v2-all-gpu--t4",
-                    },
-                }],
-                "inputData": {
-                    "input": [{
-                        "source": text,
-                    }],
-                },
-            }
-
-            async with session.post(
-                f"{self.base_url}/pipeline/compute",
-                headers=headers,
-                json=payload,
-            ) as response:
-                if response.status == 200:
-                    result = await response.json()
-                    translated = result["pipelineResponse"][0]["output"][0]["target"]
-                    return TranslationResult(
-                        source_text=text,
-                        translated_text=translated,
-                        source_language=source_language or "auto",
-                        target_language=target_language,
-                        provider="bhashini",
-                        confidence=0.95,
-                    )
+            result = await service.translate(
+                text=masked_text,
+                source_language=src,
+                target_language=target_language,
+            )
+            if result.get("success") and result.get("translated_text"):
+                restored = _unmask_bis_terms(result["translated_text"], replacements)
+                self._cache[cache_key] = restored
+                return TranslationResult(
+                    source_text=text,
+                    translated_text=restored,
+                    source_language=src,
+                    target_language=target_language,
+                    provider="bhashini",
+                    confidence=0.95,
+                )
         except Exception:
             pass
 
         return TranslationResult(
             source_text=text,
             translated_text=text,
-            source_language=source_language or "auto",
+            source_language=src,
             target_language=target_language,
             provider="bhashini_error",
             confidence=0.0,
@@ -247,7 +269,8 @@ class BhashiniTranslationProvider(TranslationProvider):
 
     async def is_available(self) -> bool:
         """Check if Bhashini provider is available."""
-        return self.api_key is not None and self.user_id is not None
+        from backend.services.bhashini import get_bhashini_service
+        return get_bhashini_service().is_configured
 
 
 class MultilingualManager:

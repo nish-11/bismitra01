@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none">
+  <defs>
+    <style>
+      .warli { stroke: #2B3A67; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .accent { fill: #E8A317; }
+    </style>
+  </defs>
+  <!-- Search scene: magnifying glass, documents, person searching -->
+  <g class="warli">
+    <!-- Large magnifying glass -->
+    <circle cx="80" cy="75" r="35" stroke="#E8A317" stroke-width="3"/>
+    <path d="M105 100 L125 120" stroke="#E8A317" stroke-width="3"/>
+    <!-- Magnified area showing document -->
+    <g transform="translate(80, 75)">
+      <circle cx="0" cy="0" r="32" fill="#FBF4E4" opacity="0.5"/>
+      <rect x="-15" y="-5" width="30" height="40" rx="1" stroke="#2B3A67" stroke-width="1.5" fill="none"/>
+      <path d="M-10 -2 L15 -2" stroke-width="1" opacity="0.5"/>
+      <path d="M-10 5 L10 5" stroke-width="1" opacity="0.5"/>
+      <path d="M-10 12 L5 12" stroke-width="1" opacity="0.5"/>
+      <circle cx="10" cy="18" r="4" fill="#E8A317"/>
+      <path d="M6 18 L14 18" stroke="#E8A317" stroke-width="1.5"/>
+      <path d="M10 14 L10 22" stroke="#E8A317" stroke-width="1.5"/>
+    </g>
+    <!-- Person holding magnifying glass -->
+    <circle cx="160" cy="60" r="12"/>
+    <path d="M160 72 L160 100"/>
+    <path d="M160 78 L145 90"/>
+    <path d="M160 78 L175 90"/>
+    <path d="M160 100 L150 115"/>
+    <path d="M160 100 L170 115"/>
+    <!-- Holding magnifying glass -->
+    <path d="M145 90 Q135 85 125 75" stroke-width="2"/>
+    <path d="M125 75 Q120 70 115 65" stroke-width="2"/>
+    <!-- Documents on table -->
+    <!-- Document 1 -->
+    <rect x="20" y="100" width="35" height="45" rx="2" fill="#FBF4E4" stroke="#2B3A67" stroke-width="1.5"/>
+    <path d="M25 105 L50 105" stroke-width="1" opacity="0.4"/>
+    <path d="M25 112 L45 112" stroke-width="1" opacity="0.4"/>
+    <path d="M25 119 L40 119" stroke-width="1" opacity="0.4"/>
+    <path d="M25 126 L35 126" stroke-width="1" opacity="0.4"/>
+    <circle cx="45" cy="108" r="3" fill="#E8A317"/>
+    <!-- Document 2 -->
+    <rect x="65" y="105" width="35" height="45" rx="2" fill="#FBF4E4" stroke="#2B3A67" stroke-width="1.5"/>
+    <path d="M70 110 L95 110" stroke-width="1" opacity="0.4"/>
+    <path d="M70 117 L90 117" stroke-width="1" opacity="0.4"/>
+    <path d="M70 124 L85 124" stroke-width="1" opacity="0.4"/>
+    <path d="M70 131 L80 131" stroke-width="1" opacity="0.4"/>
+    <circle cx="90" cy="114" r="3" fill="#E8A317"/>
+    <!-- Document 3 -->
+    <rect x="110" y="110" width="35" height="45" rx="2" fill="#FBF4E4" stroke="#2B3A67" stroke-width="1.5"/>
+    <path d="M115 115 L140 115" stroke-width="1" opacity="0.4"/>
+    <path d="M115 122 L135 122" stroke-width="1" opacity="0.4"/>
+    <path d="M115 129 L130 129" stroke-width="1" opacity="0.4"/>
+    <path d="M115 136 L125 136" stroke-width="1" opacity="0.4"/>
+    <circle cx="135" cy="118" r="3" fill="#E8A317"/>
+    <!-- File cabinet in background -->
+    <rect x="10" y="30" width="40" height="60" rx="2" opacity="0.2"/>
+    <path d="M10 40 L50 40" opacity="0.2"/>
+    <path d="M10 55 L50 55" opacity="0.2"/>
+    <path d="M10 70 L50 70" opacity="0.2"/>
+    <circle cx="45" cy="35" r="3" fill="#2B3A67" opacity="0.4"/>
+    <circle cx="45" cy="50" r="3" fill="#2B3A67" opacity="0.4"/>
+    <circle cx="45" cy="65" r="3" fill="#2B3A67" opacity="0.4"/>
+    <!-- Search results floating -->
+    <g opacity="0.5" transform="translate(120, 30)">
+      <rect x="0" y="0" width="50" height="18" rx="2" fill="#E8A317" opacity="0.2" stroke="#E8A317" stroke-width="1"/>
+      <text x="25" y="12" text-anchor="middle" font-family="var(--font-label)" font-size="7" fill="#E8A317">IS 13252</text>
+      <rect x="0" y="22" width="50" height="18" rx="2" fill="#4F6F3A" opacity="0.2" stroke="#4F6F3A" stroke-width="1"/>
+      <text x="25" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="7" fill="#4F6F3A">IS 302-1</text>
+      <rect x="0" y="44" width="50" height="18" rx="2" fill="#B5523B" opacity="0.2" stroke="#B5523B" stroke-width="1"/>
+      <text x="25" y="56" text-anchor="middle" font-family="var(--font-label)" font-size="7" fill="#B5523B">IS 374</text>
+    </g>
+    <!-- Notebook in hand -->
+    <path d="M175 90 Q185 85 195 75" stroke-width="1.5"/>
+    <rect x="190" y="65" width="20" height="25" rx="1" fill="#FBF4E4" stroke="#2B3A67" stroke-width="1"/>
+    <path d="M190 70 L210 70" stroke-width="1" opacity="0.3"/>
+    <path d="M190 78 L205 78" stroke-width="1" opacity="0.3"/>
+    <path d="M190 86 L200 86" stroke-width="1" opacity="0.3"/>
+  </g>
+</svg>

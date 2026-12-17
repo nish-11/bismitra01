@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none">
+  <defs>
+    <style>
+      .warli { stroke: #2B3A67; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .warli-fill { fill: #2B3A67; }
+    </style>
+  </defs>
+  <!-- Kitchen scene: stove, pot, person cooking -->
+  <g class="warli">
+    <!-- Stove -->
+    <rect x="60" y="90" width="50" height="30" rx="3"/>
+    <circle cx="70" cy="105" r="8"/>
+    <circle cx="95" cy="105" r="8"/>
+    <!-- Pot on stove -->
+    <path d="M75 90 Q75 70 100 70 Q110 70 110 90"/>
+    <path d="M75 90 Q65 85 65 95"/>
+    <path d="M110 90 Q120 85 120 95"/>
+    <!-- Steam -->
+    <path d="M85 70 Q80 55 90 50" opacity="0.6"/>
+    <path d="M100 70 Q105 50 95 45" opacity="0.6"/>
+    <!-- Person cooking -->
+    <circle cx="150" cy="75" r="12"/>
+    <path d="M150 87 L150 120"/>
+    <path d="M150 100 L130 115"/>
+    <path d="M150 100 L170 115"/>
+    <path d="M150 120 L135 140"/>
+    <path d="M150 120 L165 140"/>
+    <!-- Spoon in hand -->
+    <path d="M170 115 Q180 110 185 95" stroke-width="1.5"/>
+    <circle cx="185" cy="95" r="4" fill="#2B3A67"/>
+    <!-- Shelves -->
+    <path d="M20 30 L180 30" opacity="0.3"/>
+    <path d="M20 50 L180 50" opacity="0.3"/>
+    <circle cx="40" cy="25" r="5" opacity="0.4"/>
+    <circle cx="80" cy="25" r="5" opacity="0.4"/>
+    <circle cx="120" cy="45" r="5" opacity="0.4"/>
+    <circle cx="160" cy="45" r="5" opacity="0.4"/>
+  </g>
+</svg>

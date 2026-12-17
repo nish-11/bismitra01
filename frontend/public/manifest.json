@@ -1,0 +1,29 @@
+{
+  "name": "BIS-mitra",
+  "short_name": "BIS-mitra",
+  "description": "भारतीय मानकों, प्रमाणन, परीक्षण लैब और गुणवत्ता नियंत्रण आदेशों के लिए आपका सहायक",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF4E4",
+  "theme_color": "#E8A317",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "education", "government"],
+  "lang": "hi-IN",
+  "dir": "ltr",
+  "prefer_related_applications": false
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none">
+  <defs>
+    <style>
+      .warli { stroke: #2B3A67; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    </style>
+  </defs>
+  <!-- Home scene: house, family, tree -->
+  <g class="warli">
+    <!-- House structure -->
+    <path d="M30 120 L170 120"/> <!-- Ground -->
+    <path d="M50 120 L50 80"/> <!-- Left wall -->
+    <path d="M150 120 L150 80"/> <!-- Right wall -->
+    <!-- Roof -->
+    <path d="M40 80 L100 30 L160 80" fill="none"/>
+    <!-- Door -->
+    <rect x="90" y="100" width="20" height="20" rx="2"/>
+    <circle cx="105" cy="110" r="2" fill="#2B3A67"/>
+    <!-- Windows -->
+    <rect x="60" y="90" width="15" height="15" rx="1"/>
+    <path d="M60 97.5 L75 97.5"/>
+    <path d="M67.5 90 L67.5 105"/>
+    <rect x="125" y="90" width="15" height="15" rx="1"/>
+    <path d="M125 97.5 L140 97.5"/>
+    <path d="M132.5 90 L132.5 105"/>
+    <!-- Family -->
+    <!-- Adult 1 -->
+    <circle cx="40" cy="95" r="10"/>
+    <path d="M40 105 L40 125"/>
+    <path d="M40 110 L30 120"/>
+    <path d="M40 110 L50 120"/>
+    <path d="M40 125 L35 140"/>
+    <path d="M40 125 L45 140"/>
+    <!-- Adult 2 -->
+    <circle cx="80" cy="95" r="10"/>
+    <path d="M80 105 L80 125"/>
+    <path d="M80 110 L70 120"/>
+    <path d="M80 110 L90 120"/>
+    <path d="M80 125 L75 140"/>
+    <path d="M80 125 L85 140"/>
+    <!-- Child -->
+    <circle cx="160" cy="100" r="8"/>
+    <path d="M160 108 L160 125"/>
+    <path d="M160 112 L152 120"/>
+    <path d="M160 112 L168 120"/>
+    <path d="M160 125 L155 135"/>
+    <path d="M160 125 L165 135"/>
+    <!-- Tree -->
+    <path d="M180 120 L180 70" stroke-width="3"/>
+    <circle cx="180" cy="60" r="25" opacity="0.3"/>
+    <circle cx="165" cy="70" r="15" opacity="0.3"/>
+    <circle cx="195" cy="70" r="15" opacity="0.3"/>
+    <circle cx="180" cy="45" r="15" opacity="0.3"/>
+    <!-- Sun -->
+    <circle cx="180" cy="30" r="12" opacity="0.4"/>
+    <g opacity="0.4">
+      <path d="M180 10 L180 18"/>
+      <path d="M180 42 L180 50"/>
+      <path d="M170 30 L162 30"/>
+      <path d="M198 30 L206 30"/>
+      <path d="M174 18 L168 24"/>
+      <path d="M186 18 L192 24"/>
+      <path d="M174 42 L168 36"/>
+      <path d="M186 42 L192 36"/>
+    </g>
+  </g>
+</svg>

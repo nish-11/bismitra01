@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none">
+  <defs>
+    <style>
+      .warli { stroke: #2B3A67; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    </style>
+  </defs>
+  <!-- Farm scene: field, farmer, crops, tractor -->
+  <g class="warli">
+    <!-- Ground -->
+    <path d="M10 130 L190 130"/>
+    <!-- Field rows -->
+    <path d="M20 130 L30 80" opacity="0.3"/>
+    <path d="M50 130 L60 80" opacity="0.3"/>
+    <path d="M80 130 L90 80" opacity="0.3"/>
+    <path d="M110 130 L120 80" opacity="0.3"/>
+    <path d="M140 130 L150 80" opacity="0.3"/>
+    <path d="M170 130 L180 80" opacity="0.3"/>
+    <!-- Crops in rows -->
+    <g opacity="0.5">
+      <circle cx="25" cy="75" r="3" fill="#4F6F3A"/>
+      <circle cx="35" cy="75" r="3" fill="#4F6F3A"/>
+      <circle cx="55" cy="75" r="3" fill="#4F6F3A"/>
+      <circle cx="85" cy="75" r="3" fill="#4F6F3A"/>
+      <circle cx="115" cy="75" r="3" fill="#4F6F3A"/>
+      <circle cx="145" cy="75" r="3" fill="#4F6F3A"/>
+      <circle cx="175" cy="75" r="3" fill="#4F6F3A"/>
+    </g>
+    <!-- Farmer -->
+    <circle cx="100" cy="95" r="12"/>
+    <path d="M100 107 L100 125"/>
+    <path d="M100 112 L85 125"/>
+    <path d="M100 112 L115 125"/>
+    <path d="M100 125 L90 140"/>
+    <path d="M100 125 L110 140"/>
+    <!-- Holding sickle -->
+    <path d="M115 125 Q125 120 130 110" stroke-width="2"/>
+    <path d="M130 110 Q135 105 130 100" stroke-width="2"/>
+    <!-- Tractor -->
+    <rect x="150" y="110" width="35" height="18" rx="2"/>
+    <circle cx="158" cy="128" r="8"/>
+    <circle cx="178" cy="128" r="10"/>
+    <path d="M158 120 L158 100" stroke-width="2"/> <!-- Exhaust -->
+    <!-- Barn/shed -->
+    <path d="M20 100 L20 60" stroke-width="1.5"/>
+    <path d="M10 60 L30 40 L50 60" fill="none" opacity="0.4"/>
+    <path d="M15 60 L25 80" opacity="0.4"/>
+    <!-- Sun -->
+    <circle cx="180" cy="30" r="12" opacity="0.4"/>
+    <g opacity="0.4">
+      <path d="M180 10 L180 18"/>
+      <path d="M180 42 L180 50"/>
+      <path d="M170 30 L162 30"/>
+      <path d="M198 30 L206 30"/>
+    </g>
+    <!-- Birds -->
+    <g opacity="0.4" stroke-width="1.5">
+      <path d="M30 40 Q35 35 40 40"/>
+      <path d="M40 40 Q45 35 50 40"/>
+      <path d="M150 35 Q155 30 160 35"/>
+      <path d="M160 35 Q165 30 170 35"/>
+    </g>
+  </g>
+</svg>

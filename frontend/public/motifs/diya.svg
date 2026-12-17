@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="diyaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#B58A43"/>
+      <stop offset="100%" style="stop-color:#E8A317"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5D97A"/>
+      <stop offset="50%" style="stop-color:#E8A317"/>
+      <stop offset="100%" style="stop-color:#A75B42"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="url(#diyaGold)" opacity="0.12">
+    <!-- Diya base -->
+    <ellipse cx="50" cy="75" rx="28" ry="12" fill="currentColor"/>
+    <ellipse cx="50" cy="70" rx="24" ry="10" fill="currentColor" opacity="0.6"/>
+
+    <!-- Diya rim -->
+    <ellipse cx="50" cy="65" rx="26" ry="4" fill="currentColor" opacity="0.4"/>
+
+    <!-- Flame -->
+    <path d="M50,40 Q55,50 50,60 Q45,50 50,40 Z" fill="url(#flameGrad)" opacity="0.2"/>
+    <path d="M50,35 Q53,42 50,48 Q47,42 50,35 Z" fill="url(#flameGrad)" opacity="0.3"/>
+    <path d="M50,30 Q51,35 50,38 Q49,35 50,30 Z" fill="#F5D97A" opacity="0.4"/>
+
+    <!-- Wick -->
+    <line x1="50" y1="65" x2="50" y2="40" stroke="#81745F" stroke-width="1.5" opacity="0.3"/>
+
+    <!-- Small decorative diyas around -->
+    <g transform="translate(15, 20)">
+      <ellipse cx="0" cy="0" rx="8" ry="4" fill="currentColor" opacity="0.3"/>
+      <path d="M0,-5 Q2,-8 0,-12 Q-2,-8 0,-5 Z" fill="url(#flameGrad)" opacity="0.15"/>
+    </g>
+
+    <g transform="translate(85, 20)">
+      <ellipse cx="0" cy="0" rx="8" ry="4" fill="currentColor" opacity="0.3"/>
+      <path d="M0,-5 Q2,-8 0,-12 Q-2,-8 0,-5 Z" fill="url(#flameGrad)" opacity="0.15"/>
+    </g>
+
+    <g transform="translate(15, 80)">
+      <ellipse cx="0" cy="0" rx="8" ry="4" fill="currentColor" opacity="0.3"/>
+      <path d="M0,-5 Q2,-8 0,-12 Q-2,-8 0,-5 Z" fill="url(#flameGrad)" opacity="0.15"/>
+    </g>
+
+    <g transform="translate(85, 80)">
+      <ellipse cx="0" cy="0" rx="8" ry="4" fill="currentColor" opacity="0.3"/>
+      <path d="M0,-5 Q2,-8 0,-12 Q-2,-8 0,-5 Z" fill="url(#flameGrad)" opacity="0.15"/>
+    </g>
+  </g>
+</svg>

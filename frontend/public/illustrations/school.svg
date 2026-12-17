@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none">
+  <defs>
+    <style>
+      .warli { stroke: #2B3A67; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    </style>
+  </defs>
+  <!-- School scene: classroom, teacher, students, blackboard -->
+  <g class="warli">
+    <!-- Classroom walls -->
+    <path d="M20 120 L180 120"/> <!-- Floor -->
+    <path d="M20 120 L20 40"/> <!-- Left wall -->
+    <path d="M180 120 L180 40"/> <!-- Right wall -->
+    <!-- Blackboard -->
+    <rect x="50" y="50" width="100" height="40" rx="2" opacity="0.2"/>
+    <path d="M60 60 L140 60" stroke-width="1" opacity="0.5"/> <!-- Writing line 1 -->
+    <path d="M60 70 L130 70" stroke-width="1" opacity="0.5"/> <!-- Writing line 2 -->
+    <path d="M60 80 L120 80" stroke-width="1" opacity="0.5"/> <!-- Writing line 3 -->
+    <!-- Teacher -->
+    <circle cx="100" cy="75" r="12"/>
+    <path d="M100 87 L100 110"/>
+    <path d="M100 95 L85 105"/>
+    <path d="M100 95 L115 105"/>
+    <path d="M100 110 L90 125"/>
+    <path d="M100 110 L110 125"/>
+    <!-- Pointing at board -->
+    <path d="M115 105 L125 75" stroke-width="1.5"/>
+    <!-- Students (3 rows) -->
+    <!-- Front row -->
+    <circle cx="60" cy="105" r="8"/>
+    <path d="M60 113 L60 120"/>
+    <path d="M60 115 L55 120"/>
+    <path d="M60 115 L65 120"/>
+    <circle cx="100" cy="105" r="8"/>
+    <path d="M100 113 L100 120"/>
+    <path d="M100 115 L95 120"/>
+    <path d="M100 115 L105 120"/>
+    <circle cx="140" cy="105" r="8"/>
+    <path d="M140 113 L140 120"/>
+    <path d="M140 115 L135 120"/>
+    <path d="M140 115 L145 120"/>
+    <!-- Middle row -->
+    <circle cx="70" cy="120" r="7"/>
+    <path d="M70 127 L70 132"/>
+    <circle cx="100" cy="120" r="7"/>
+    <path d="M100 127 L100 132"/>
+    <circle cx="130" cy="120" r="7"/>
+    <path d="M130 127 L130 132"/>
+    <!-- Back row -->
+    <circle cx="80" cy="132" r="6"/>
+    <circle cx="120" cy="132" r="6"/>
+    <!-- Books on desks -->
+    <g opacity="0.3" stroke-width="1">
+      <rect x="55" y="100" width="10" height="8" rx="1"/>
+      <rect x="95" y="100" width="10" height="8" rx="1"/>
+      <rect x="135" y="100" width="10" height="8" rx="1"/>
+      <rect x="65" y="115" width="10" height="8" rx="1"/>
+      <rect x="95" y="115" width="10" height="8" rx="1"/>
+      <rect x="125" y="115" width="10" height="8" rx="1"/>
+    </g>
+    <!-- Door -->
+    <rect x="160" y="100" width="20" height="20" rx="2"/>
+    <circle cx="175" cy="110" r="2" fill="#2B3A67"/>
+    <!-- Window -->
+    <rect x="30" y="50" width="15" height="20" rx="1"/>
+    <path d="M30 60 L45 60"/>
+    <path d="M37.5 50 L37.5 70"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 60" fill="none">
+  <defs>
+    <style>
+      .kolam { stroke: #B5523B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.6; }
+      .kolam-dot { fill: #E8A317; opacity: 0.8; }
+    </style>
+  </defs>
+  <!-- Traditional Kolam/Rangoli pattern divider -->
+  <g class="kolam">
+    <!-- Central diamond -->
+    <path d="M200 5 L220 25 L200 45 L180 25 Z"/>
+    <!-- Outer diamonds -->
+    <path d="M200 45 L240 55" opacity="0.4"/>
+    <path d="M160 25 L120 35" opacity="0.4"/>
+    <path d="M240 55 L280 45" opacity="0.3"/>
+    <path d="M120 35 L80 25" opacity="0.3"/>
+    <!-- Dots around center -->
+    <circle cx="200" cy="25" r="2" class="kolam-dot"/>
+    <circle cx="175" cy="15" r="1.5" class="kolam-dot"/>
+    <circle cx="225" cy="15" r="1.5" class="kolam-dot"/>
+    <circle cx="175" cy="35" r="1.5" class="kolam-dot"/>
+    <circle cx="225" cy="35" r="1.5" class="kolam-dot"/>
+    <!-- Repeating pattern along width -->
+    <g transform="translate(-60, 0)">
+      <path d="M140 25 L160 5 L180 25 L160 45 Z" opacity="0.3"/>
+      <circle cx="160" cy="25" r="1.5" class="kolam-dot"/>
+    </g>
+    <g transform="translate(60, 0)">
+      <path d="M140 25 L160 5 L180 25 L160 45 Z" opacity="0.3"/>
+      <circle cx="160" cy="25" r="1.5" class="kolam-dot"/>
+    </g>
+    <g transform="translate(-120, 0)">
+      <path d="M140 25 L160 5 L180 25 L160 45 Z" opacity="0.2"/>
+      <circle cx="160" cy="25" r="1.5" class="kolam-dot"/>
+    </g>
+    <g transform="translate(120, 0)">
+      <path d="M140 25 L160 5 L180 25 L160 45 Z" opacity="0.2"/>
+      <circle cx="160" cy="25" r="1.5" class="kolam-dot"/>
+    </g>
+    <g transform="translate(-180, 0)">
+      <path d="M140 25 L160 5 L180 25 L160 45 Z" opacity="0.15"/>
+      <circle cx="160" cy="25" r="1.5" class="kolam-dot"/>
+    </g>
+    <g transform="translate(180, 0)">
+      <path d="M140 25 L160 5 L180 25 L160 45 Z" opacity="0.15"/>
+      <circle cx="160" cy="25" r="1.5" class="kolam-dot"/>
+    </g>
+    <!-- Connecting curves -->
+    <path d="M50 25 Q100 10 150 25 Q200 40 250 25 Q300 10 350 25" stroke="#E8A317" stroke-width="1" opacity="0.3" fill="none"/>
+    <!-- Small floral motifs at intervals -->
+    <g transform="translate(0, 0)">
+      <circle cx="50" cy="25" r="8" opacity="0.2"/>
+      <path d="M50 17 L50 33" opacity="0.2"/>
+      <path d="M42 25 L58 25" opacity="0.2"/>
+      <path d="M45 19 L55 31" opacity="0.2"/>
+      <path d="M55 19 L45 31" opacity="0.2"/>
+    </g>
+    <g transform="translate(100, 0)">
+      <circle cx="50" cy="25" r="8" opacity="0.2"/>
+      <path d="M50 17 L50 33" opacity="0.2"/>
+      <path d="M42 25 L58 25" opacity="0.2"/>
+      <path d="M45 19 L55 31" opacity="0.2"/>
+      <path d="M55 19 L45 31" opacity="0.2"/>
+    </g>
+    <g transform="translate(200, 0)">
+      <circle cx="50" cy="25" r="8" opacity="0.2"/>
+      <path d="M50 17 L50 33" opacity="0.2"/>
+      <path d="M42 25 L58 25" opacity="0.2"/>
+      <path d="M45 19 L55 31" opacity="0.2"/>
+      <path d="M55 19 L45 31" opacity="0.2"/>
+    </g>
+    <g transform="translate(300, 0)">
+      <circle cx="50" cy="25" r="8" opacity="0.2"/>
+      <path d="M50 17 L50 33" opacity="0.2"/>
+      <path d="M42 25 L58 25" opacity="0.2"/>
+      <path d="M45 19 L55 31" opacity="0.2"/>
+      <path d="M55 19 L45 31" opacity="0.2"/>
+    </g>
+  </g>
+</svg>

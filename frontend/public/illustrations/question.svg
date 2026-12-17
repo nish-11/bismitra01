@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none">
+  <defs>
+    <style>
+      .warli { stroke: #2B3A67; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .accent { stroke: #E8A317; stroke-width: 3; }
+    </style>
+  </defs>
+  <!-- Question/Help scene: person thinking, question mark, light bulb -->
+  <g class="warli">
+    <!-- Person thinking -->
+    <circle cx="100" cy="70" r="18"/>
+    <path d="M100 88 L100 120"/>
+    <path d="M100 95 L80 110"/>
+    <path d="M100 95 L120 110"/>
+    <path d="M100 120 L85 140"/>
+    <path d="M100 120 L115 140"/>
+    <!-- Hand on chin -->
+    <path d="M90 85 Q85 90 80 100" stroke-width="2"/>
+    <path d="M80 100 Q75 105 80 110" stroke-width="2"/>
+    <!-- Question mark above head -->
+    <g class="accent" transform="translate(100, 20)">
+      <path d="M0 0 Q15 0 15 15 Q15 25 5 30 Q0 30 0 20" fill="none"/>
+      <circle cx="0" cy="40" r="4" fill="#E8A317"/>
+    </g>
+    <!-- Light bulb (idea) -->
+    <g transform="translate(140, 30)" opacity="0.6">
+      <path d="M0 0 Q10 -10 20 0 Q30 -10 40 0 Q30 10 20 20 Q10 10 0 0" fill="#E8A317" opacity="0.3"/>
+      <path d="M0 0 Q10 -10 20 0 Q30 -10 40 0 Q30 10 20 20 Q10 10 0 0" class="warli"/>
+      <path d="M20 20 L20 30" class="warli"/>
+      <path d="M20 30 L15 35 L25 35" class="warli"/>
+      <!-- Sparkles -->
+      <g stroke="#E8A317" stroke-width="1.5">
+        <path d="M-5 -5 L-10 -10"/>
+        <path d="M-5 -5 L-10 0"/>
+        <path d="M-5 -5 L0 -10"/>
+        <path d="M45 10 L50 5"/>
+        <path d="M45 10 L50 15"/>
+        <path d="M45 10 L40 5"/>
+      </g>
+    </g>
+    <!-- Speech bubble outline -->
+    <g opacity="0.2" transform="translate(40, 50)">
+      <path d="M0 0 Q30 0 30 20 Q30 35 15 35 L10 45 L5 35 Q0 35 0 20 Z" class="warli"/>
+      <path d="M10 20 L15 20" class="warli" stroke-width="1"/>
+      <path d="M10 28 L15 28" class="warli" stroke-width="1"/>
+      <path d="M10 36 L12 36" class="warli" stroke-width="1"/>
+    </g>
+    <!-- Document in hand -->
+    <path d="M120 110 Q125 105 130 100" stroke-width="1.5"/>
+    <rect x="125" y="90" width="20" height="25" rx="1" opacity="0.3"/>
+    <path d="M128 93 L142 93" stroke-width="1" opacity="0.3"/>
+    <path d="M128 98 L140 98" stroke-width="1" opacity="0.3"/>
+    <path d="M128 103 L138 103" stroke-width="1" opacity="0.3"/>
+  </g>
+</svg>
