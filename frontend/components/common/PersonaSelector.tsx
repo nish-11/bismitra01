@@ -9,20 +9,20 @@ export type Persona = "msme" | "consumer" | "student";
 
 const PERSONA_DATA: Record<Persona, { label: string; description: string; icon: string; color: string }> = {
   msme: {
-    label: "उद्यमी / निर्माता",
-    description: "प्रमाणन, अनुपालन, शुल्क",
+    label: "Entrepreneur / Manufacturer",
+    description: "Certification, compliance, fees",
     icon: "workshop",
     color: "terracotta",
   },
   consumer: {
-    label: "उपभोक्ता",
-    description: "हॉलमार्किंग, शिकायत, सुरक्षा",
+    label: "Consumer",
+    description: "Hallmarking, complaints, safety",
     icon: "home",
     color: "leaf",
   },
   student: {
-    label: "विद्यार्थी / शोधकर्ता",
-    description: "मानक खोज, खंड विवरण",
+    label: "Student / Researcher",
+    description: "Standards search, clause details",
     icon: "school",
     color: "indigo",
   },
@@ -48,7 +48,7 @@ export const PersonaSelector = forwardRef<HTMLDivElement, PersonaSelectorProps>(
           ref={ref}
           className={cn("flex flex-wrap gap-2", className)}
           role="radiogroup"
-          aria-label="प्रयोक्ता प्रकार चुनें"
+          aria-label="Select user type"
           {...props}
         >
           {(Object.keys(PERSONA_DATA) as Persona[]).map((persona) => {
@@ -86,7 +86,7 @@ export const PersonaSelector = forwardRef<HTMLDivElement, PersonaSelectorProps>(
           ref={ref}
           className={cn("space-y-2", className)}
           role="radiogroup"
-          aria-label="प्रयोक्ता प्रकार चुनें"
+          aria-label="Select user type"
           {...props}
         >
           {(Object.keys(PERSONA_DATA) as Persona[]).map((persona) => {
@@ -131,7 +131,7 @@ export const PersonaSelector = forwardRef<HTMLDivElement, PersonaSelectorProps>(
         ref={ref}
         className={cn("grid grid-cols-1 gap-3", className)}
         role="radiogroup"
-        aria-label="प्रयोक्ता प्रकार चुनें"
+        aria-label="Select user type"
         {...props}
       >
         {(Object.keys(PERSONA_DATA) as Persona[]).map((persona) => {

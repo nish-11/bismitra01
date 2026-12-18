@@ -75,7 +75,7 @@ export const EmptyStates = {
   noStandards: () => (
     <EmptyState
       title="कोई मानक नहीं मिले"
-      description="अपनी खोज बदलें या फ़िल्टर हटाकर फिर से कोशिश करें।"
+      description="अपनी खोज बदलें या फ़िल्टर हटाकर Try Again।"
       illustration="standard"
       action={{ label: "सभी फ़िल्टर साफ़ करें", variant: "outline", onClick: () => {} }}
     />

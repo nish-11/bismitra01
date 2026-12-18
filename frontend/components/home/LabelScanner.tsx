@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { BrowserMultiFormatReader } from "@zxing/browser";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui";
 
@@ -10,41 +11,178 @@ export interface LabelScannerProps {
 
 export const LabelScanner = ({ className }: LabelScannerProps) => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [isScanning, setIsScanning] = useState(false);
+  const [scanError, setScanError] = useState<string | null>(null);
+  const [barcodeValue, setBarcodeValue] = useState<string | null>(null);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [extractedData, setExtractedData] = useState({
     productName: "",
     isNumber: "",
     cmLicenseNumber: "",
   });
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const zxingControlsRef = useRef<{ stop: () => void } | null>(null);
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file && file.type.startsWith("image/")) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setImagePreview(event.target?.result as string);
-        // Simulate OCR extraction
-        setTimeout(() => {
-          setExtractedData({
-            productName: "Stainless Steel Pressure Cooker",
-            isNumber: "IS 2347",
-            cmLicenseNumber: "CM/L-1234567",
-          });
-        }, 500);
-      };
-      reader.readAsDataURL(file);
+  useEffect(() => {
+    return () => {
+      if (zxingControlsRef.current) {
+        zxingControlsRef.current.stop();
+        zxingControlsRef.current = null;
+      }
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+      }
+    };
+  }, []);
+
+  const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
+
+  const runOcrExtraction = async (dataUrl: string) => {
+    setIsScanning(true);
+    setScanError(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/scan-label`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image_base64: dataUrl }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setScanError(data.detail || "Could not extract label details. You can enter them manually.");
+        return;
+      }
+      setExtractedData({
+        productName: [data.brand, data.product_name, data.model_number].filter(Boolean).join(" ").trim(),
+        isNumber: data.is_number || "",
+        cmLicenseNumber: data.cm_license_number || "",
+      });
+      if (!data.product_name && !data.is_number && !data.cm_license_number) {
+        setScanError("No readable BIS label text found. Please upload a clearer image or enter details manually.");
+      }
+    } catch {
+      setScanError("Unable to reach OCR service. You can enter product details manually.");
+    } finally {
+      setIsScanning(false);
     }
   };
 
-  const handleCameraCapture = () => {
-    // In a real implementation, this would use getUserMedia
-    // For demo, we'll just show a placeholder
-    setImagePreview("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjVGMEUzIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmaWxsPSIjODE3NDVGIg==");
-    setExtractedData({
-      productName: "LED Bulb 9W",
-      isNumber: "IS 16102",
-      cmLicenseNumber: "CM/L-7654321",
-    });
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setScanError("Unsupported file format. Please upload a JPG, PNG, or WebP image.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setScanError("Image is too large (max 5 MB).");
+      return;
+    }
+    setScanError(null);
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string;
+      setImagePreview(dataUrl);
+      runOcrExtraction(dataUrl);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const stopCamera = () => {
+    if (zxingControlsRef.current) {
+      zxingControlsRef.current.stop();
+      zxingControlsRef.current = null;
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setIsCameraOpen(false);
+  };
+
+  const handleCameraCapture = async () => {
+    setScanError(null);
+    if (isCameraOpen) {
+      stopCamera();
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setScanError("Camera is not supported in this browser. Please upload an image instead.");
+      return;
+    }
+    try {
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+        });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      }
+      streamRef.current = stream;
+      setIsCameraOpen(true);
+      setTimeout(async () => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          await videoRef.current.play().catch(() => {});
+          try {
+            const reader = new BrowserMultiFormatReader();
+            const controls = await reader.decodeFromVideoElement(
+              videoRef.current,
+              (result) => {
+                if (result) {
+                  setBarcodeValue(result.getText());
+                  controls.stop();
+                  zxingControlsRef.current = null;
+                }
+              }
+            );
+            zxingControlsRef.current = controls;
+          } catch {
+            // ZXing continuous decode fallback
+          }
+        }
+      }, 50);
+    } catch (err: any) {
+      if (err?.name === "NotAllowedError") {
+        setScanError("Camera permission denied. Please allow camera access in your browser settings.");
+      } else if (err?.name === "NotReadableError") {
+        setScanError("Camera is already in use by another application.");
+      } else {
+        setScanError("Camera unavailable. Please upload a product image instead.");
+      }
+    }
+  };
+
+  const captureFrame = async () => {
+    if (!videoRef.current) return;
+    const video = videoRef.current;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth || 640;
+    canvas.height = video.videoHeight || 480;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // Optional BarcodeDetector if supported by browser
+    if (typeof window !== "undefined" && "BarcodeDetector" in window) {
+      try {
+        const detector = new (window as any).BarcodeDetector();
+        const codes = await detector.detect(canvas);
+        if (codes?.length > 0) {
+          setBarcodeValue(codes[0].rawValue);
+        }
+      } catch {
+        // ignore unsupported barcode format
+      }
+    }
+
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+    stopCamera();
+    setImagePreview(dataUrl);
+    runOcrExtraction(dataUrl);
   };
 
   const handleSearch = () => {
@@ -95,7 +233,46 @@ export const LabelScanner = ({ className }: LabelScannerProps) => {
                   Product Label Image
                 </label>
 
-                {!imagePreview ? (
+                {scanError && (
+                  <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs">
+                    {scanError}
+                  </div>
+                )}
+                {barcodeValue && (
+                  <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+                    <strong>Decoded Barcode/QR:</strong> {barcodeValue}
+                    <span className="block text-[11px] text-emerald-700 mt-0.5">
+                      Note: A barcode alone is not proof of BIS certification.
+                    </span>
+                  </div>
+                )}
+                {isScanning && (
+                  <div className="p-2 rounded-lg bg-gold-pale/60 text-xs text-foreground">
+                    Extracting label details...
+                  </div>
+                )}
+
+                {isCameraOpen ? (
+                  <div className="space-y-3">
+                    <div className="relative rounded-xl overflow-hidden border border-border bg-black">
+                      <video
+                        ref={videoRef}
+                        autoPlay
+                        playsInline
+                        muted
+                        className="w-full h-64 object-cover"
+                      />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button type="button" onClick={captureFrame} className="flex-1">
+                        Capture &amp; Extract
+                      </Button>
+                      <Button type="button" variant="outline" onClick={stopCamera}>
+                        Stop Camera
+                      </Button>
+                    </div>
+                  </div>
+                ) : !imagePreview ? (
                   <div className="relative">
                     <input
                       ref={fileInputRef}

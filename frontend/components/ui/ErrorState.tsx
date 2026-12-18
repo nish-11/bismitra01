@@ -105,31 +105,31 @@ ErrorState.displayName = "ErrorState";
 export const ErrorStates = {
   networkError: (onRetry: (event: React.MouseEvent<HTMLButtonElement>) => void) => (
     <ErrorState
-      title="नेटवर्क त्रुटि"
-      description="इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।"
+      title="Network Error"
+      description="Please check your internet connection and try again."
       illustration="question"
       variant="error"
-      retryAction={{ label: "पुनः प्रयास करें", onClick: onRetry }}
+      retryAction={{ label: "Try Again", onClick: onRetry }}
     />
   ),
 
   serverError: (onRetry: (event: React.MouseEvent<HTMLButtonElement>) => void) => (
     <ErrorState
-      title="सर्वर त्रुटि"
-      description="हमारे सर्वर में कुछ समस्या है। कृपया कुछ देर बाद कोशिश करें।"
+      title="Server Error"
+      description="Something went wrong on our server. Please try again later."
       illustration="question"
       variant="error"
-      retryAction={{ label: "फिर से कोशिश करें", onClick: onRetry }}
+      retryAction={{ label: "Try Again", onClick: onRetry }}
     />
   ),
 
   offlineError: (onRetry: (event: React.MouseEvent<HTMLButtonElement>) => void) => (
     <ErrorState
-      title="आप ऑफ़लाइन हैं"
+      title="You are Offline"
       description="इंटरनेट कनेक्शन बहाल होने पर यह पेज अपने आप अपडेट हो जाएगा।"
       illustration="home"
       variant="offline"
-      retryAction={{ label: "अब पुनः प्रयास करें", onClick: onRetry }}
+      retryAction={{ label: "अब Try Again", onClick: onRetry }}
     />
   ),
 
@@ -173,7 +173,7 @@ export const ErrorStates = {
       description={message}
       illustration="question"
       variant="error"
-      retryAction={{ label: "पुनः प्रयास करें", onClick: onRetry }}
+      retryAction={{ label: "Try Again", onClick: onRetry }}
     />
   ),
 };

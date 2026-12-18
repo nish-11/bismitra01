@@ -89,7 +89,7 @@ export const QCOSection = ({ className }: QCOSectionProps) => {
       <div className="container-heritage relative z-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
           <div>
-            <span className="section-label inline-block">Suchna Patta • सूचना पट्ट</span>
+            <span className="section-label inline-block">Suchna Patta • Notice Board</span>
             <h2 id="qco-heading" className="section-heading">
               Quality Control Orders
             </h2>
@@ -123,7 +123,7 @@ export const QCOSection = ({ className }: QCOSectionProps) => {
             <div className="flex items-center gap-2">
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-kumkum" aria-hidden="true" />
               <span className="font-heading text-base sm:text-lg font-semibold text-[#3D2510]">
-                सूचना पट्ट — Mandatory QCO Notices
+                Notice Board — Mandatory QCO Notices
               </span>
             </div>
             <span className="font-label text-xs text-[#5A3A1E]">

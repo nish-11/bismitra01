@@ -135,7 +135,7 @@ export default function StandardsPage() {
       <main className="flex-1 flex flex-col w-full min-w-0">
         <div className="container-heritage flex-1 py-8 sm:py-10 md:py-14">
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-            <span className="section-label inline-block">Standards Directory • मानक संग्रह</span>
+            <span className="section-label inline-block">Standards Directory</span>
             <h1 className="section-heading">Indian Standards</h1>
             <p className="section-description mx-auto mt-4">
               Search and browse Indian Standards (IS) published by BIS. Each standard includes its scope,

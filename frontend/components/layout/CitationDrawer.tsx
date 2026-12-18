@@ -50,7 +50,7 @@ export const CitationDrawer = forwardRef<HTMLElement, CitationDrawerProps>(
             <WarliIllustration scene="standard" size="md" color="indigo" />
             उद्धरण ({citations.length})
           </h2>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="उद्धरण बंद करें">
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="उद्धरण Close">
             <WarliIllustration scene="question" size="sm" color="indigo" style={{ transform: "rotate(45deg)" } as React.CSSProperties} />
           </Button>
         </div>
@@ -115,8 +115,8 @@ export const CitationDrawer = forwardRef<HTMLElement, CitationDrawerProps>(
           {/* Disclaimer */}
           <div className="pt-4 border-t border-border/50">
             <p className="font-body text-xs text-muted-foreground text-center leading-relaxed">
-              <strong className="font-label">अस्वीकरण:</strong> BIS-mitra एक AI सहायक है, प्राधिकरण नहीं।
-              सभी जानकारी सत्यापित करें{" "}
+              <strong className="font-label">Disclaimer:</strong> BIS-mitra एक AI सहायक है, प्राधिकरण नहीं।
+              Verify all information{" "}
               <a href="https://www.bis.gov.in" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                 bis.gov.in
               </a>{" "}

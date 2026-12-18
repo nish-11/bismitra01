@@ -228,11 +228,11 @@ export default function AboutPage() {
           {/* Disclaimer */}
           <div className="text-center pt-6 pb-2 border-t border-border/50">
             <p className="font-label text-xs text-muted-foreground/80">
-              BIS-mitra एक सहायक है, प्राधिकरण नहीं। आधिकारिक निर्णयों के लिए{" "}
+              {t("about.disclaimer")}{" "}
               <a href="https://www.bis.gov.in" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                 bis.gov.in
-              </a>{" "}
-              पर जाएँ।
+              </a>
+              .
             </p>
           </div>
         </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -9,6 +11,7 @@ import { ToranBanner } from "@/components/home/ToranDecoration";
 import { Button, WarliIllustration, InlineWarli, JaaliCorner } from "@/components/ui";
 import { LanguageSelector, SUPPORTED_LANGUAGES, type SupportedLanguageCode } from "@/components/common/LanguageSelector";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { useAuth } from "@/lib/auth/AuthContext";
 import { DisclaimerBanner } from "@/components/common/Disclaimer";
 import { apiClient } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -53,6 +56,7 @@ export default function AssistantPage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [persona, setPersona] = useState<"msme" | "consumer" | "student">("msme");
   const { language, setLanguage, t } = useLanguage();
+  const { user, guestId, quota, refreshQuota, openAuthModal } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -84,7 +88,7 @@ export default function AssistantPage() {
 
   const submitQuestion = useCallback(
     async (question: string) => {
-      if (!question.trim() || isLoading) return;
+      if (!question.trim() || isLoading || quota.remaining <= 0) return;
 
       const userMessage: Message = {
         id: Date.now().toString(),
@@ -101,11 +105,18 @@ export default function AssistantPage() {
       const apiLanguage = (["en", "hi", "ta", "bn", "mr"].includes(language) ? language : "en") as any;
 
       try {
-        const res = await apiClient.chat({
-          query: question.trim(),
-          persona,
-          language: apiLanguage,
-        });
+        const res = await apiClient.chat(
+          {
+            query: question.trim(),
+            persona,
+            language: apiLanguage,
+          },
+          {
+            "x-user-id": user?.id || guestId,
+            "x-user-registered": String(Boolean(user)),
+          }
+        );
+        refreshQuota();
 
         const assistantMessage: Message = {
           id: (Date.now() + 1).toString(),
@@ -270,14 +281,53 @@ export default function AssistantPage() {
                             : "chat-bubble-assistant text-text-primary"
                         )}
                       >
-                        <p
-                          className={cn(
-                            "whitespace-pre-wrap text-sm sm:text-base",
-                            message.role === "user" ? "text-white" : "text-text-primary"
-                          )}
-                        >
-                          {message.content}
-                        </p>
+                        {message.role === "assistant" ? (
+                          <div className="prose prose-sm max-w-none text-text-primary prose-headings:font-heading prose-headings:text-foreground prose-headings:mt-3 prose-headings:mb-1.5 prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-strong:text-foreground prose-a:text-kumkum prose-a:underline prose-table:text-xs sm:prose-table:text-sm prose-th:bg-gold-pale/60 prose-th:px-2.5 prose-th:py-1.5 prose-td:px-2.5 prose-td:py-1.5 prose-td:border prose-th:border">
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm]}
+                              components={{
+                                a: ({ ...props }) => (
+                                  <a {...props} target="_blank" rel="noopener noreferrer" className="text-kumkum underline" />
+                                ),
+                                h1: ({ children }) => (
+                                  <h1 className="font-heading text-lg font-bold text-foreground mt-4 mb-2">{children}</h1>
+                                ),
+                                h2: ({ children }) => (
+                                  <h2 className="font-heading text-base font-bold text-foreground mt-4 mb-1.5">{children}</h2>
+                                ),
+                                h3: ({ children }) => (
+                                  <h3 className="font-heading text-sm font-bold text-foreground mt-3 mb-1">{children}</h3>
+                                ),
+                                p: ({ children }) => (
+                                  <p className="my-2 leading-relaxed">{children}</p>
+                                ),
+                                ul: ({ children }) => (
+                                  <ul className="list-disc pl-5 my-2 space-y-1.5">{children}</ul>
+                                ),
+                                ol: ({ children }) => (
+                                  <ol className="list-decimal pl-5 my-2 space-y-1.5">{children}</ol>
+                                ),
+                                li: ({ children }) => (
+                                  <li className="leading-relaxed">{children}</li>
+                                ),
+                                strong: ({ children }) => (
+                                  <strong className="font-semibold text-foreground">{children}</strong>
+                                ),
+                                table: ({ children, ...props }) => (
+                                  <div className="overflow-x-auto my-3">
+                                    <table className="w-full border-collapse text-xs sm:text-sm" {...props}>{children}</table>
+                                  </div>
+                                ),
+                              }}
+                            >
+                              {message.content}
+                            </ReactMarkdown>
+                          </div>
+                        ) : (
+                          <p className="whitespace-pre-wrap text-sm sm:text-base text-white">
+                            {message.content}
+                          </p>
+                        )}
                         {message.citations && message.citations.length > 0 && (
                           <div className="mt-3 pt-3 border-t border-border/60">
                             <p className="font-label text-xs font-semibold mb-2 text-terracotta">
@@ -351,6 +401,38 @@ export default function AssistantPage() {
                             </button>
                           ))}
                       </div>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between mb-2 px-1">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gold-pale text-foreground border border-gold/40">
+                      {t("auth.questionsUsed", { used: quota.used, limit: quota.limit })}
+                    </span>
+                  </div>
+
+                  {quota.remaining <= 0 && (
+                    <div className="mb-3 p-4 rounded-xl bg-amber-50 border border-gold/60 text-foreground text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                      <p className="font-body">
+                        {user ? t("auth.registeredLimitReached") : t("auth.guestLimitReached")}
+                      </p>
+                      {!user && (
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => openAuthModal("register")}
+                            className="btn-primary px-3 py-1.5 text-xs font-semibold"
+                          >
+                            {t("auth.registerNow")}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openAuthModal("login")}
+                            className="px-3 py-1.5 rounded-lg border border-border bg-parchment text-xs font-semibold hover:bg-gold-pale/50"
+                          >
+                            {t("auth.login")}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
 

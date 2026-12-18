@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 import structlog
 
 from backend.config import settings
-from backend.api import chat, compliance, labs, health, manas, voice
+from backend.api import auth, chat, compliance, conversations, labs, health, manas, quota, voice
 from backend.observability.logging import setup_logging
 from backend.structured_db.database import init_db, close_db
 
@@ -88,6 +88,9 @@ def create_app() -> FastAPI:
 
     # Include routers
     app.include_router(health.router, prefix="/api", tags=["Health"])
+    app.include_router(auth.router, prefix="/api", tags=["Authentication"])
+    app.include_router(quota.router, prefix="/api", tags=["Quota"])
+    app.include_router(conversations.router, prefix="/api", tags=["Conversations"])
     app.include_router(chat.router, prefix="/api", tags=["Chat"])
     app.include_router(compliance.router, prefix="/api", tags=["Compliance"])
     app.include_router(labs.router, prefix="/api", tags=["Labs"])

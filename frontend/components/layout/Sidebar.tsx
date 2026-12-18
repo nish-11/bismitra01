@@ -47,7 +47,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(
               variant="ghost"
               size="icon"
               onClick={onClose}
-              aria-label="साइडबार बंद करें"
+              aria-label="साइडबार Close"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -60,7 +60,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(
             {/* Persona Selector */}
             <div className="space-y-3">
               <h3 className="font-label text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                प्रयोक्ता प्रकार / Persona
+                User Type / Persona
               </h3>
               <PersonaSelector
                 value={persona}

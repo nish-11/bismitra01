@@ -51,7 +51,7 @@ export const MobileSheet = forwardRef<HTMLDivElement, MobileSheetProps>(
               variant="ghost"
               size="icon"
               onClick={onClose}
-              aria-label="बंद करें"
+              aria-label="Close"
             >
               <WarliIllustration scene="question" size="sm" color="indigo" style={{ transform: "rotate(45deg)" } as React.CSSProperties} />
             </Button>
@@ -61,7 +61,7 @@ export const MobileSheet = forwardRef<HTMLDivElement, MobileSheetProps>(
             {/* Persona Selector */}
             <div className="space-y-3">
               <h3 className="font-label text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                प्रयोक्ता प्रकार
+                User Type
               </h3>
               <PersonaSelector
                 value={persona}

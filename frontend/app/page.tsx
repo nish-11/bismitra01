@@ -22,6 +22,7 @@ import { CertificationMarks } from "@/components/home/CertificationMarks";
 import { ToranBanner } from "@/components/home/ToranDecoration";
 import { type SupportedLanguageCode } from "@/components/common/LanguageSelector";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { useAuth } from "@/lib/auth/AuthContext";
 
 export default function HomePage() {
   const router = useRouter();
@@ -30,6 +31,7 @@ export default function HomePage() {
   const [citations] = useState<any[]>([]);
   const [persona, setPersona] = useState<"msme" | "consumer" | "student">("msme");
   const { language, setLanguage, t } = useLanguage();
+  const { user, isGuest, enterAsGuest, openAuthModal } = useAuth();
   const [showDisclaimer, setShowDisclaimer] = useState(true);
   const [disclaimerDismissed, setDisclaimerDismissed] = useState(false);
 
@@ -81,6 +83,42 @@ export default function HomePage() {
       {/* Main Content */}
       <main className="flex-1 flex flex-col w-full min-w-0">
         <div className="container-heritage flex-1 py-4 sm:py-6 md:py-10">
+          {!user && !isGuest && (
+            <div className="mb-6 p-4 rounded-xl bg-parchment/90 border border-gold/50 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <p className="font-heading text-base font-semibold text-foreground">
+                  {t("auth.loginTitle")}
+                </p>
+                <p className="font-body text-xs sm:text-sm text-text-secondary">
+                  {t("auth.continueAsGuest")}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("login")}
+                  className="btn-primary px-4 py-2 text-xs sm:text-sm font-semibold"
+                >
+                  {t("auth.login")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("register")}
+                  className="px-4 py-2 rounded-lg border border-kumkum/50 text-kumkum text-xs sm:text-sm font-semibold hover:bg-kumkum/10 transition-colors"
+                >
+                  {t("auth.register")}
+                </button>
+                <button
+                  type="button"
+                  onClick={enterAsGuest}
+                  className="px-4 py-2 rounded-lg border border-border bg-background text-foreground text-xs sm:text-sm font-medium hover:bg-gold-pale/50 transition-colors"
+                >
+                  Enter as Guest
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Hero Greeting */}
           <HeroGreeting />
 

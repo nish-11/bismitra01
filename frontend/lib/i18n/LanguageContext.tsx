@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import {
   SUPPORTED_LANGUAGES,
   SupportedLanguageCode,
@@ -24,6 +25,7 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [language, setLanguageState] = useState<SupportedLanguageCode>("en");
 
   // Load saved language from localStorage on mount
@@ -46,6 +48,92 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.dir = info.rtl ? "rtl" : "ltr";
     }
   }, [language]);
+
+  // Translate all visible UI text nodes across all sections when language !== "en"
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
+    const cacheKey = `bismitra_dom_i18n_${language}`;
+    let cache: Record<string, string> = {};
+    try {
+      cache = JSON.parse(localStorage.getItem(cacheKey) || "{}");
+    } catch {
+      cache = {};
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes: { node: Text; orig: string }[] = [];
+    let current = walker.nextNode();
+    while (current) {
+      const textNode = current as Text;
+      const parentTag = textNode.parentElement?.tagName;
+      if (parentTag && !["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE"].includes(parentTag)) {
+        const stored = (textNode as any).__bismitraOrig ?? textNode.nodeValue ?? "";
+        if (!(textNode as any).__bismitraOrig && stored.trim().length > 1) {
+          (textNode as any).__bismitraOrig = stored;
+        }
+        const orig = (textNode as any).__bismitraOrig;
+        if (orig && orig.trim().length > 1 && /[a-zA-Z]/.test(orig)) {
+          nodes.push({ node: textNode, orig });
+        }
+      }
+      current = walker.nextNode();
+    }
+
+    if (language === "en") {
+      for (const { node, orig } of nodes) {
+        if (node.nodeValue !== orig) node.nodeValue = orig;
+      }
+      return;
+    }
+
+    let cancelled = false;
+    const translateAll = async () => {
+      const missing = Array.from(new Set(nodes.map((n) => n.orig.trim()).filter((t) => !cache[t])));
+      const BATCH_SIZE = 10;
+      for (let i = 0; i < missing.length; i += BATCH_SIZE) {
+        if (cancelled) return;
+        const batch = missing.slice(i, i + BATCH_SIZE);
+        await Promise.all(
+          batch.map(async (text) => {
+            try {
+              const res = await fetch(`${API_BASE}/api/voice/translate`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text, source_language: "en", target_language: language }),
+              });
+              if (res.ok) {
+                const data = await res.json();
+                if (data.translated_text) {
+                  cache[text] = data.translated_text;
+                }
+              }
+            } catch {
+              // ignore network errors
+            }
+          })
+        );
+      }
+      if (cancelled) return;
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(cache));
+      } catch {
+        // ignore
+      }
+      for (const { node, orig } of nodes) {
+        const translated = cache[orig.trim()];
+        if (translated) {
+          node.nodeValue = orig.replace(orig.trim(), translated);
+        }
+      }
+    };
+
+    const timer = setTimeout(translateAll, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [language, pathname]);
 
   const setLanguage = useCallback((lang: SupportedLanguageCode) => {
     setLanguageState(lang);

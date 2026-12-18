@@ -38,7 +38,6 @@ const FOOTER_LINKS: Record<string, FooterLink[]> = {
   ],
   "Official": [
     { label: "BIS Portal", href: "https://www.bis.gov.in", external: true },
-    { label: "ManakOnline", href: "https://www.manakonline.in", external: true },
     { label: "BIS Care App", href: "https://www.biscare.gov.in", external: true },
     { label: "Dept. of Consumer Affairs", href: "https://consumeraffairs.nic.in", external: true },
   ],

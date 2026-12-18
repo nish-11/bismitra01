@@ -4,8 +4,10 @@ BIS Mitra - Chat API with Streaming
 import json
 import uuid
 from typing import AsyncGenerator
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import StreamingResponse
+from typing import Optional
+from backend.services.quota import get_quota_service
 from pydantic import BaseModel, Field
 
 from backend.agent.graph import run_agent, get_agent_graph
@@ -44,7 +46,21 @@ def format_sse(data: dict) -> str:
 
 
 @router.post("/chat", response_model=ChatResponse)
-async def chat_endpoint(request: ChatRequest):
+async def chat_endpoint(
+    request: ChatRequest,
+    x_user_id: Optional[str] = Header(None),
+    x_user_registered: Optional[str] = Header(None),
+    x_request_id: Optional[str] = Header(None),
+):
+    if request.query and request.query.strip():
+        uid = (x_user_id or request.session_id or "guest-anonymous").strip()
+        is_reg = str(x_user_registered).lower() == "true"
+        allowed, quota = get_quota_service().check_and_increment(uid, is_reg, x_request_id)
+        if not allowed:
+            raise HTTPException(
+                status_code=429,
+                detail={"message": "Daily question limit reached", "quota": quota},
+            )
     """Non-streaming chat endpoint."""
     try:
         session_id = request.session_id or str(uuid.uuid4())
@@ -68,7 +84,21 @@ async def chat_endpoint(request: ChatRequest):
 
 
 @router.post("/chat/stream")
-async def chat_stream_endpoint(request: ChatRequest):
+async def chat_stream_endpoint(
+    request: ChatRequest,
+    x_user_id: Optional[str] = Header(None),
+    x_user_registered: Optional[str] = Header(None),
+    x_request_id: Optional[str] = Header(None),
+):
+    if request.query and request.query.strip():
+        uid = (x_user_id or request.session_id or "guest-anonymous").strip()
+        is_reg = str(x_user_registered).lower() == "true"
+        allowed, quota = get_quota_service().check_and_increment(uid, is_reg, x_request_id)
+        if not allowed:
+            raise HTTPException(
+                status_code=429,
+                detail={"message": "Daily question limit reached", "quota": quota},
+            )
     """Streaming chat endpoint using Server-Sent Events."""
     async def event_generator() -> AsyncGenerator[str, None]:
         try:

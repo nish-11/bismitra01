@@ -317,7 +317,12 @@ class ApiClient {
     this.client.interceptors.response.use(
       (response) => response,
       (error: AxiosError) => {
-        console.error("API Error:", error.response?.data || error.message);
+        console.warn("API Error:", {
+          status: error.response?.status,
+          url: error.config?.url,
+          message: error.message,
+          data: error.response?.data,
+        });
         return Promise.reject(error);
       }
     );
@@ -328,8 +333,11 @@ class ApiClient {
     return response.data;
   }
 
-  async chat(request: ChatRequest): Promise<ChatResponse> {
-    const response = await this.client.post("/api/chat", request);
+  async chat(
+    request: ChatRequest,
+    headers?: Record<string, string>
+  ): Promise<ChatResponse> {
+    const response = await this.client.post("/api/chat", request, { headers });
     return response.data;
   }
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export interface HeroGreetingProps {
   className?: string;
@@ -11,6 +12,7 @@ export interface HeroGreetingProps {
 
 export const HeroGreeting = ({ className }: HeroGreetingProps) => {
   const router = useRouter();
+  const { t } = useLanguage();
   const [heroQuery, setHeroQuery] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -46,14 +48,14 @@ export const HeroGreeting = ({ className }: HeroGreetingProps) => {
 
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Community Standards Guide label */}
-        <span className="section-label inline-block">Community Standards Guide</span>
+        <span className="section-label inline-block">{t("brand.tagline")}</span>
 
         {/* Main heading */}
         <h1
           id="hero-heading"
           className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-5"
         >
-          Namaste! What are you making or selling?
+          {t("home.greeting")}
         </h1>
 
         {/* Description */}

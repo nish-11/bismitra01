@@ -2,11 +2,12 @@
 
 import { forwardRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/common/Logo";
 import { SUPPORTED_LANGUAGES, type SupportedLanguageCode } from "@/components/common/LanguageSelector";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { useAuth } from "@/lib/auth/AuthContext";
 import type { TranslationKey } from "@/lib/i18n/translations";
 
 interface HeaderProps {
@@ -38,7 +39,10 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
     ref
   ) => {
     const pathname = usePathname();
+    const router = useRouter();
     const { language: ctxLanguage, setLanguage: ctxSetLanguage, t } = useLanguage();
+    const { user, isGuest, openAuthModal, logout } = useAuth();
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
     const activeLanguage = language ?? ctxLanguage;
     const handleLanguageChange = onLanguageChange ?? ctxSetLanguage;
     const [isScrolled, setIsScrolled] = useState(false);
@@ -122,6 +126,64 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                 </div>
               )}
 
+              {user ? (
+                <div className="relative hidden sm:block">
+                  <button
+                    type="button"
+                    onClick={() => setIsProfileOpen((o) => !o)}
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-pale/60 text-foreground border border-border/60 hover:bg-gold-pale transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{user.full_name}</span>
+                    <span className="text-[10px]">▾</span>
+                  </button>
+                  {isProfileOpen && (
+                    <div className="absolute right-0 mt-1.5 w-40 rounded-lg bg-parchment border border-border shadow-lg py-1 z-50">
+                      <Link
+                        href="/dashboard"
+                        onClick={() => setIsProfileOpen(false)}
+                        className="block px-3 py-2 text-xs text-foreground hover:bg-gold-pale/50 no-underline"
+                      >
+                        {t("nav.profile")} / {t("auth.dashboard")}
+                      </Link>
+                      <Link
+                        href="/assistant"
+                        onClick={() => setIsProfileOpen(false)}
+                        className="block px-3 py-2 text-xs text-foreground hover:bg-gold-pale/50 no-underline"
+                      >
+                        Conversation History
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setIsProfileOpen(false);
+                          await logout();
+                          router.replace("/entry");
+                        }}
+                        className="w-full text-left px-3 py-2 text-xs text-kumkum hover:bg-kumkum/10"
+                      >
+                        {t("auth.logout")}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="hidden sm:flex items-center gap-2">
+                  {isGuest && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-gold-pale text-foreground border border-gold/40">
+                      <span aria-hidden="true">👤</span>
+                      <span>Guest</span>
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal("login")}
+                    className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-kumkum text-white hover:bg-kumkum/90 transition-colors"
+                  >
+                    {t("auth.login")}
+                  </button>
+                </div>
+              )}
+
               {showMenuButton && onMenuClick && (
                 <button
                   type="button"
@@ -183,7 +245,65 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                     </Link>
                   );
                 })}
-                {showMenuButton && onMenuClick && (
+                {user ? (
+                <div className="relative hidden sm:block">
+                  <button
+                    type="button"
+                    onClick={() => setIsProfileOpen((o) => !o)}
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-pale/60 text-foreground border border-border/60 hover:bg-gold-pale transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{user.full_name}</span>
+                    <span className="text-[10px]">▾</span>
+                  </button>
+                  {isProfileOpen && (
+                    <div className="absolute right-0 mt-1.5 w-40 rounded-lg bg-parchment border border-border shadow-lg py-1 z-50">
+                      <Link
+                        href="/dashboard"
+                        onClick={() => setIsProfileOpen(false)}
+                        className="block px-3 py-2 text-xs text-foreground hover:bg-gold-pale/50 no-underline"
+                      >
+                        {t("nav.profile")} / {t("auth.dashboard")}
+                      </Link>
+                      <Link
+                        href="/assistant"
+                        onClick={() => setIsProfileOpen(false)}
+                        className="block px-3 py-2 text-xs text-foreground hover:bg-gold-pale/50 no-underline"
+                      >
+                        Conversation History
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setIsProfileOpen(false);
+                          await logout();
+                          router.replace("/entry");
+                        }}
+                        className="w-full text-left px-3 py-2 text-xs text-kumkum hover:bg-kumkum/10"
+                      >
+                        {t("auth.logout")}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="hidden sm:flex items-center gap-2">
+                  {isGuest && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-gold-pale text-foreground border border-gold/40">
+                      <span aria-hidden="true">👤</span>
+                      <span>Guest</span>
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal("login")}
+                    className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-kumkum text-white hover:bg-kumkum/90 transition-colors"
+                  >
+                    {t("auth.login")}
+                  </button>
+                </div>
+              )}
+
+              {showMenuButton && onMenuClick && (
                   <button
                     type="button"
                     onClick={() => {

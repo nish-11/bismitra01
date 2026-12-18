@@ -165,3 +165,65 @@ async def compliance_check(request: ComplianceRequest):
     except Exception as e:
         logger.error("Compliance check error", error=str(e), exc_info=True)
         raise HTTPException(status_code=500, detail="Failed to generate compliance report")
+
+
+class ScanLabelRequest(BaseModel):
+    image_base64: str = Field(..., description="Base64 data URL or raw base64 image")
+
+
+@router.post("/scan-label")
+async def scan_label(request: ScanLabelRequest):
+    """Extract visible product, IS number, and CM/L licence from a product label image."""
+    import base64
+    import json
+    import re
+    from backend.config import settings
+
+    raw = request.image_base64.strip()
+    mime_type = "image/jpeg"
+    if raw.startswith("data:"):
+        header, _, b64_data = raw.partition(",")
+        if "image/png" in header:
+            mime_type = "image/png"
+        elif "image/webp" in header:
+            mime_type = "image/webp"
+    else:
+        b64_data = raw
+
+    if len(b64_data) > 7 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Image too large (max 5 MB).")
+
+    if not settings.gemini_api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="OCR service requires GEMINI_API_KEY in backend .env.",
+        )
+
+    try:
+        import google.generativeai as genai
+
+        genai.configure(api_key=settings.gemini_api_key)
+        model = genai.GenerativeModel(settings.gemini_model)
+        image_bytes = base64.b64decode(b64_data)
+        prompt = (
+            "Inspect this product label image. Extract ONLY what is clearly visible. "
+            "Do NOT guess or invent any IS number, licence number, or product name. "
+            "Return strict JSON with keys: product_name, brand, model_number, is_number, cm_license_number. "
+            "Use empty string \"\" for any field not clearly visible."
+        )
+        resp = model.generate_content(
+            [prompt, {"mime_type": mime_type, "data": image_bytes}]
+        )
+        text = resp.text or ""
+        match = re.search(r"\{.*\}", text, re.DOTALL)
+        data = json.loads(match.group(0)) if match else {}
+        return {
+            "success": True,
+            "product_name": str(data.get("product_name", "")).strip(),
+            "brand": str(data.get("brand", "")).strip(),
+            "model_number": str(data.get("model_number", "")).strip(),
+            "is_number": str(data.get("is_number", "")).strip(),
+            "cm_license_number": str(data.get("cm_license_number", "")).strip(),
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Label OCR failed: {str(exc)}")
