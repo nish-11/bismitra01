@@ -242,3 +242,9 @@ See [PROGRESS.md](PROGRESS.md) for detailed milestone tracking.
 
 Government of India - Department of Consumer Affairs Project
 Built for SIH/DoCA Problem Statement 26107
+
+## How to add a new language / new string
+
+1. **Add a new string**: Add the key and English text to `frontend/locales/en.json` and `frontend/lib/i18n/translations.ts`, then add the translated value to `hi.json`, `kn.json`, `te.json`, and `ta.json`.
+2. **Add a new language**: Create `frontend/locales/<code>.json` matching all keys in `en.json`, and add the language entry to `SUPPORTED_LANGUAGES` in `frontend/lib/i18n/languages.ts`.
+3. **Validate**: Run `cd frontend && node scripts/check-locales.mjs` to verify 100% key parity.

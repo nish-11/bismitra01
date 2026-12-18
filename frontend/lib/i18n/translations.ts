@@ -1,4 +1,7 @@
 import type { SupportedLanguageCode } from "./languages";
+import knJson from "../../locales/kn.json";
+import teJson from "../../locales/te.json";
+import taJson from "../../locales/ta.json";
 
 export const enTranslations = {
   // Brand & Navigation
@@ -397,30 +400,9 @@ export const translations: Partial<Record<SupportedLanguageCode, Partial<Record<
     "assistant.welcomeTitle": "আজ আমি আপনাকে কীভাবে সাহায্য করতে পারি?",
     "assistant.ask": "জিজ্ঞাসা করুন",
   },
-  ta: {
-    "nav.home": "முகப்பு",
-    "nav.assistant": "உதவியாளர்",
-    "nav.standards": "தரநிலைகள்",
-    "nav.qcos": "QCOs",
-    "nav.labs": "ஆய்வகங்கள்",
-    "nav.about": "பற்றி",
-    "home.greeting": "வணக்கம்! இன்று இந்திய தரநிலைகள் குறித்து நான் உங்களுக்கு எவ்வாறு உதவ முடியும்?",
-    "home.questionPlaceholder": "உங்கள் கேள்வியை தட்டச்சு செய்யவும்…",
-    "home.askButton": "கேளுங்கள்",
-    "assistant.welcomeTitle": "இன்று நான் உங்களுக்கு எவ்வாறு உதவ முடியும்?",
-    "assistant.ask": "கேளுங்கள்",
-  },
-  te: {
-    "nav.home": "హోమ్",
-    "nav.assistant": "సహాయకుడు",
-    "nav.standards": "ప్రమాణాలు",
-    "nav.qcos": "QCOs",
-    "nav.labs": "ప్రయోగశాలలు",
-    "nav.about": "గురించి",
-    "home.greeting": "నమస్కారం! ఈరోజు భారతీయ ప్రమాణాల గురించి నేను మీకు ఎలా సహాయపడగలను?",
-    "home.questionPlaceholder": "మీ ప్రశ్నను టైప్ చేయండి…",
-    "home.askButton": "అడగండి",
-  },
+  ta: taJson as Partial<Record<TranslationKey, string>>,
+  te: teJson as Partial<Record<TranslationKey, string>>,
+  kn: knJson as Partial<Record<TranslationKey, string>>,
   mr: {
     "nav.home": "मुख्यपृष्ठ",
     "nav.assistant": "सहाय्यक",
@@ -443,17 +425,7 @@ export const translations: Partial<Record<SupportedLanguageCode, Partial<Record<
     "home.questionPlaceholder": "તમારો પ્રશ્ન લખો…",
     "home.askButton": "પૂછો",
   },
-  kn: {
-    "nav.home": "ಮುಖಪುಟ",
-    "nav.assistant": "ಸಹಾಯಕ",
-    "nav.standards": "ಮಾನದಂಡಗಳು",
-    "nav.qcos": "QCOs",
-    "nav.labs": "ಪ್ರಯೋಗಾಲಯಗಳು",
-    "nav.about": "ಕುರಿತು",
-    "home.greeting": "ನಮಸ್ಕಾರ! ಇಂದು ಭಾರತೀಯ ಮಾನದಂಡಗಳ ಬಗ್ಗೆ ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
-    "home.questionPlaceholder": "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ…",
-    "home.askButton": "ಕೇಳಿ",
-  },
+
   ml: {
     "nav.home": "ഹോം",
     "nav.assistant": "സഹായി",

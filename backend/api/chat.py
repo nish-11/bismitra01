@@ -8,6 +8,7 @@ from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from typing import Optional
 from backend.services.quota import get_quota_service
+from backend.agent.input_scanner import scan_input
 from pydantic import BaseModel, Field
 
 from backend.agent.graph import run_agent, get_agent_graph
@@ -52,6 +53,19 @@ async def chat_endpoint(
     x_user_registered: Optional[str] = Header(None),
     x_request_id: Optional[str] = Header(None),
 ):
+    scan = scan_input(request.query)
+    if not scan["allowed"]:
+        return ChatResponse(
+            response=scan["replyIfBlocked"],
+            citations=[],
+            tool_calls=[],
+            cached=False,
+            session_id=request.session_id or "scanner",
+            language=request.language,
+            latency_ms=0.0,
+        )
+    request.query = scan["cleanedText"]
+
     if request.query and request.query.strip():
         uid = (x_user_id or request.session_id or "guest-anonymous").strip()
         is_reg = str(x_user_registered).lower() == "true"
@@ -90,6 +104,19 @@ async def chat_stream_endpoint(
     x_user_registered: Optional[str] = Header(None),
     x_request_id: Optional[str] = Header(None),
 ):
+    scan = scan_input(request.query)
+    if not scan["allowed"]:
+        return ChatResponse(
+            response=scan["replyIfBlocked"],
+            citations=[],
+            tool_calls=[],
+            cached=False,
+            session_id=request.session_id or "scanner",
+            language=request.language,
+            latency_ms=0.0,
+        )
+    request.query = scan["cleanedText"]
+
     if request.query and request.query.strip():
         uid = (x_user_id or request.session_id or "guest-anonymous").strip()
         is_reg = str(x_user_registered).lower() == "true"
