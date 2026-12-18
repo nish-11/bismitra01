@@ -102,7 +102,7 @@ export default function AssistantPage() {
       setInputValue("");
       setIsLoading(true);
 
-      const apiLanguage = (["en", "hi", "ta", "bn", "mr"].includes(language) ? language : "en") as any;
+      const apiLanguage = language as any;
 
       try {
         const res = await apiClient.chat(

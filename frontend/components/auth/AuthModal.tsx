@@ -45,12 +45,40 @@ export function AuthModal() {
 
   const isValidEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
+  const getFirebaseErrorMessage = (err: any): string => {
+    const code = err?.code || "";
+    switch (code) {
+      case "auth/email-already-in-use":
+        return t("auth.errEmailInUse");
+      case "auth/invalid-email":
+        return t("auth.errInvalidEmail");
+      case "auth/weak-password":
+        return t("auth.errWeakPassword");
+      case "auth/wrong-password":
+      case "auth/invalid-credential":
+        return t("auth.errWrongPassword");
+      case "auth/user-not-found":
+        return t("auth.errUserNotFound");
+      case "auth/popup-closed-by-user":
+        return t("auth.errPopupClosed");
+      case "auth/network-request-failed":
+        return t("auth.errNetwork");
+      case "auth/too-many-requests":
+        return t("auth.errTooMany");
+      default:
+        return err?.message || t("error.serverDesc");
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setSuccessMsg(null);
 
     if (!isConfigured) {
+      if (process.env.NODE_ENV === "development") {
+        console.warn("Firebase Authentication is not configured. Add NEXT_PUBLIC_FIREBASE_* keys to frontend/.env.local.");
+      }
       setError(t("auth.firebaseNotConfigured"));
       return;
     }
@@ -66,7 +94,7 @@ export function AuthModal() {
         await resetPassword(email);
         setSuccessMsg(t("auth.resetSent"));
       } catch (err: any) {
-        setError(err?.message || t("error.serverDesc"));
+        setError(getFirebaseErrorMessage(err));
       } finally {
         setLoading(false);
       }
@@ -97,7 +125,7 @@ export function AuthModal() {
         await registerWithEmail(fullName, email, password);
       }
     } catch (err: any) {
-      setError(err?.message || t("error.serverDesc"));
+      setError(getFirebaseErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -106,6 +134,9 @@ export function AuthModal() {
   const handleGoogle = async () => {
     setError(null);
     if (!isConfigured) {
+      if (process.env.NODE_ENV === "development") {
+        console.warn("Firebase Authentication is not configured. Add NEXT_PUBLIC_FIREBASE_* keys to frontend/.env.local.");
+      }
       setError(t("auth.firebaseNotConfigured"));
       return;
     }
@@ -113,7 +144,7 @@ export function AuthModal() {
     try {
       await loginWithGoogle();
     } catch (err: any) {
-      setError(err?.message || t("error.serverDesc"));
+      setError(getFirebaseErrorMessage(err));
     } finally {
       setLoading(false);
     }
