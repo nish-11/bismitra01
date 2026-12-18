@@ -12,3 +12,4 @@ frontend/out/
 .claude/
 skills-lock.json
 graphify-out/
+backend/.venv/
