@@ -14,6 +14,7 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { DisclaimerBanner } from "@/components/common/Disclaimer";
 import { apiClient } from "@/lib/api";
+import { downloadClientSetupPdf } from "@/lib/setupGuidePdf";
 import { cn } from "@/lib/utils";
 
 interface Message {
@@ -60,8 +61,73 @@ export default function AssistantPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [pdfGeneratingIds, setPdfGeneratingIds] = useState<Set<string>>(new Set());
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Generate session ID for PDF export
+  const [sessionId] = useState(() => `sess_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
+
+  // Helper function to generate and download setup guide PDF
+  // Tries backend first, falls back to client-side generation
+  const downloadSetupGuidePDF = useCallback(
+    async (question: string, answerMarkdown: string, language: string, messageId: string) => {
+      setPdfGeneratingIds((prev) => new Set(prev).add(messageId));
+      try {
+        const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000); // 15s timeout
+
+        const response = await fetch(`${apiBase}/api/export/setup-guide-pdf`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            answer_markdown: answerMarkdown,
+            lang: language,
+            session_id: sessionId,
+          }),
+          signal: controller.signal,
+        });
+
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "bis-mitra-curated-setup-guide.pdf";
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+          document.body.removeChild(a);
+          return;
+        }
+
+        // Non-OK response - fall back to client-side
+        console.warn("Backend PDF generation failed, falling back to client-side:", response.status);
+      } catch (error) {
+        // Network error, timeout, or abort - fall back to client-side
+        console.warn("Backend PDF request failed, falling back to client-side:", error);
+      }
+
+      // Client-side fallback
+      try {
+        downloadClientSetupPdf(question, answerMarkdown, language);
+      } catch (clientError) {
+        console.error("Client-side PDF generation failed:", clientError);
+        alert("Failed to generate PDF. Please try again.");
+      } finally {
+        setPdfGeneratingIds((prev) => {
+          const next = new Set(prev);
+          next.delete(messageId);
+          return next;
+        });
+      }
+    },
+    [sessionId]
+  );
 
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -103,9 +169,22 @@ export default function AssistantPage() {
       setIsLoading(true);
 
       const apiLanguage = language as any;
+      const assistantId = `${Date.now()}-assistant`;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: assistantId,
+          role: "assistant",
+          content: "",
+          language,
+          timestamp: new Date(),
+          citations: [],
+        },
+      ]);
 
       try {
-        const res = await apiClient.chat(
+        let citations: any[] = [];
+        for await (const chunk of apiClient.chatStream(
           {
             query: question.trim(),
             persona,
@@ -115,54 +194,48 @@ export default function AssistantPage() {
             "x-user-id": user?.id || guestId,
             "x-user-registered": String(Boolean(user)),
           }
-        );
+        )) {
+          if (chunk.response) {
+            setMessages((prev) =>
+              prev.map((message) =>
+                message.id === assistantId
+                  ? { ...message, content: chunk.response }
+                  : message
+              )
+            );
+          }
+          if (chunk.citations) {
+            citations = chunk.citations;
+            setMessages((prev) =>
+              prev.map((message) =>
+                message.id === assistantId
+                  ? { ...message, citations }
+                  : message
+              )
+            );
+          }
+        }
         refreshQuota();
-
-        const assistantMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          role: "assistant",
-          content: res.response,
-          language,
-          timestamp: new Date(),
-          citations: res.citations || [],
-        };
-        setMessages((prev) => [...prev, assistantMessage]);
-      } catch {
-        // Graceful fallback when backend service is offline
-        const assistantMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          role: "assistant",
-          content:
-            language === "en"
-              ? `Here is preliminary guidance for "${question.trim()}". Please verify applicable standards, QCO requirements, and recognised testing labs on bis.gov.in or ManakOnline.`
-              : `"${question.trim()}" के लिए प्रारंभिक मार्गदर्शन यहाँ है। कृपया लागू भारतीय मानकों, QCO आवश्यकताओं और मान्यता प्राप्त प्रयोगशालाओं की पुष्टि bis.gov.in या मानकऑनलाइन पर करें।`,
-          language,
-          timestamp: new Date(),
-          citations: [
-            {
-              doc: "IS 13252",
-              is_code: "IS 13252",
-              clause: "4.2",
-              page: 12,
-              text: "Safety requirements for IT equipment...",
-              score: 0.95,
-            },
-            {
-              doc: "IS 302",
-              is_code: "IS 302",
-              clause: "5.1",
-              page: 8,
-              text: "General requirements for household appliances...",
-              score: 0.88,
-            },
-          ],
-        };
-        setMessages((prev) => [...prev, assistantMessage]);
+      } catch (error) {
+        setMessages((prev) =>
+          prev.map((message) =>
+            message.id === assistantId
+              ? {
+                  ...message,
+                  content:
+                    language === "en"
+                      ? "I couldn't get a response from BIS Mitra. Please try again."
+                      : "बीआईएस मित्र से उत्तर नहीं मिल सका। कृपया फिर से प्रयास करें।",
+                  citations: [],
+                }
+              : message
+          )
+        );
       } finally {
         setIsLoading(false);
       }
     },
-    [isLoading, language, persona]
+    [guestId, isLoading, language, persona, refreshQuota, user?.id]
   );
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -282,47 +355,88 @@ export default function AssistantPage() {
                         )}
                       >
                         {message.role === "assistant" ? (
-                          <div className="prose prose-sm max-w-none text-text-primary prose-headings:font-heading prose-headings:text-foreground prose-headings:mt-3 prose-headings:mb-1.5 prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-strong:text-foreground prose-a:text-kumkum prose-a:underline prose-table:text-xs sm:prose-table:text-sm prose-th:bg-gold-pale/60 prose-th:px-2.5 prose-th:py-1.5 prose-td:px-2.5 prose-td:py-1.5 prose-td:border prose-th:border">
-                            <ReactMarkdown
-                              remarkPlugins={[remarkGfm]}
-                              components={{
-                                a: ({ ...props }) => (
-                                  <a {...props} target="_blank" rel="noopener noreferrer" className="text-kumkum underline" />
-                                ),
-                                h1: ({ children }) => (
-                                  <h1 className="font-heading text-lg font-bold text-foreground mt-4 mb-2">{children}</h1>
-                                ),
-                                h2: ({ children }) => (
-                                  <h2 className="font-heading text-base font-bold text-foreground mt-4 mb-1.5">{children}</h2>
-                                ),
-                                h3: ({ children }) => (
-                                  <h3 className="font-heading text-sm font-bold text-foreground mt-3 mb-1">{children}</h3>
-                                ),
-                                p: ({ children }) => (
-                                  <p className="my-2 leading-relaxed">{children}</p>
-                                ),
-                                ul: ({ children }) => (
-                                  <ul className="list-disc pl-5 my-2 space-y-1.5">{children}</ul>
-                                ),
-                                ol: ({ children }) => (
-                                  <ol className="list-decimal pl-5 my-2 space-y-1.5">{children}</ol>
-                                ),
-                                li: ({ children }) => (
-                                  <li className="leading-relaxed">{children}</li>
-                                ),
-                                strong: ({ children }) => (
-                                  <strong className="font-semibold text-foreground">{children}</strong>
-                                ),
-                                table: ({ children, ...props }) => (
-                                  <div className="overflow-x-auto my-3">
-                                    <table className="w-full border-collapse text-xs sm:text-sm" {...props}>{children}</table>
-                                  </div>
-                                ),
-                              }}
-                            >
-                              {message.content}
-                            </ReactMarkdown>
-                          </div>
+                          <>
+                            <div className="prose prose-sm max-w-none text-text-primary prose-headings:font-heading prose-headings:text-foreground prose-headings:mt-3 prose-headings:mb-1.5 prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-strong:text-foreground prose-a:text-kumkum prose-a:underline prose-table:text-xs sm:prose-table:text-sm prose-th:bg-gold-pale/60 prose-th:px-2.5 prose-th:py-1.5 prose-td:px-2.5 prose-td:py-1.5 prose-td:border prose-th:border">
+                              <ReactMarkdown
+                                remarkPlugins={[remarkGfm]}
+                                components={{
+                                  a: ({ ...props }) => (
+                                    <a {...props} target="_blank" rel="noopener noreferrer" className="text-kumkum underline" />
+                                  ),
+                                  h1: ({ children }) => (
+                                    <h1 className="font-heading text-lg font-bold text-foreground mt-4 mb-2">{children}</h1>
+                                  ),
+                                  h2: ({ children }) => (
+                                    <h2 className="font-heading text-base font-bold text-foreground mt-4 mb-1.5">{children}</h2>
+                                  ),
+                                  h3: ({ children }) => (
+                                    <h3 className="font-heading text-sm font-bold text-foreground mt-3 mb-1">{children}</h3>
+                                  ),
+                                  p: ({ children }) => (
+                                    <p className="my-2 leading-relaxed">{children}</p>
+                                  ),
+                                  ul: ({ children }) => (
+                                    <ul className="list-disc pl-5 my-2 space-y-1.5">{children}</ul>
+                                  ),
+                                  ol: ({ children }) => (
+                                    <ol className="list-decimal pl-5 my-2 space-y-1.5">{children}</ol>
+                                  ),
+                                  li: ({ children }) => (
+                                    <li className="leading-relaxed">{children}</li>
+                                  ),
+                                  strong: ({ children }) => (
+                                    <strong className="font-semibold text-foreground">{children}</strong>
+                                  ),
+                                  table: ({ children, ...props }) => (
+                                    <div className="overflow-x-auto my-3">
+                                      <table className="w-full border-collapse text-xs sm:text-sm" {...props}>{children}</table>
+                                    </div>
+                                  ),
+                                }}
+                              >
+                                {message.content}
+                              </ReactMarkdown>
+                            </div>
+                            {/* Download Setup PDF Button */}
+                            <div className="mt-3 flex justify-end">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  // Find the user question that preceded this assistant message
+                                  const msgIndex = messages.findIndex(m => m.id === message.id);
+                                  const userMsg = msgIndex > 0 ? messages[msgIndex - 1] : null;
+                                  const question = userMsg?.role === "user" ? userMsg.content : "";
+                                  downloadSetupGuidePDF(question, message.content, message.language, message.id);
+                                }}
+                                disabled={pdfGeneratingIds.has(message.id)}
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold/50",
+                                  pdfGeneratingIds.has(message.id)
+                                    ? "text-text-muted bg-gold-pale/30 border border-gold/30 cursor-not-allowed"
+                                    : "text-terracotta bg-gold-pale/60 border border-gold/40 hover:bg-gold-pale/80 hover:border-gold/60"
+                                )}
+                                aria-label={language === "en" ? "Download Setup Guide PDF" : "सेटअप गाइड PDF डाउनलोड करें"}
+                                aria-busy={pdfGeneratingIds.has(message.id)}
+                              >
+                                {pdfGeneratingIds.has(message.id) ? (
+                                  <>
+                                    <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                                    </svg>
+                                    <span>{language === "en" ? "Generating..." : "तैयार हो रहा है..."}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                    </svg>
+                                    <span>{language === "en" ? "Download Setup PDF" : "सेटअप PDF डाउनलोड"}</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          </>
                         ) : (
                           <p className="whitespace-pre-wrap text-sm sm:text-base text-white">
                             {message.content}

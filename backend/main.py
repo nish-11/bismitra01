@@ -7,9 +7,10 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import structlog
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.config import settings
-from backend.api import auth, chat, compliance, conversations, labs, health, manas, quota, voice
+from backend.api import auth, chat, compliance, conversations, labs, health, manas, quota, voice, workbook, qco_impact, export_pdf
 from backend.observability.logging import setup_logging
 from backend.structured_db.database import init_db, close_db
 
@@ -24,9 +25,16 @@ async def lifespan(app: FastAPI):
     """Application lifespan manager."""
     logger.info("Starting BIS Mitra API", version="1.0.0")
 
-    # Initialize database
-    await init_db()
-    logger.info("Database initialized")
+    # Keep health and chat endpoints available when the optional local database is offline.
+    try:
+        await init_db()
+        logger.info("Database initialized")
+    except SQLAlchemyError as exc:
+        logger.warning(
+            "Database initialization failed; continuing without PostgreSQL",
+            error=str(exc),
+            exc_info=True,
+        )
 
     # Initialize Qdrant collections (if needed)
     # This will be done in the ingestion script
@@ -96,6 +104,9 @@ def create_app() -> FastAPI:
     app.include_router(labs.router, prefix="/api", tags=["Labs"])
     app.include_router(manas.router, prefix="/api", tags=["MANAS"])
     app.include_router(voice.router, prefix="/api", tags=["Voice"])
+    app.include_router(workbook.router, prefix="/api", tags=["Workbook"])
+    app.include_router(qco_impact.router, prefix="/api", tags=["QCO Impact"])
+    app.include_router(export_pdf.router, prefix="", tags=["Export"])
 
     return app
 

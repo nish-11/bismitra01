@@ -1,0 +1,15 @@
+.git
+**/.git
+**/.env
+**/.env.*
+!**/.env.example
+!frontend/.env.local
+!frontend/.env.development.local
+!frontend/.env.production.local
+**/node_modules
+**/.next
+**/venv
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.py[cod]

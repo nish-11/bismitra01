@@ -13,3 +13,6 @@ frontend/out/
 skills-lock.json
 graphify-out/
 backend/.venv/
+voice-server/.env
+voice-server/venv/
+voice-server/__pycache__/

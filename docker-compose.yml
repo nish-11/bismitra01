@@ -118,6 +118,8 @@ services:
       context: .
       dockerfile: frontend/Dockerfile
     container_name: bismitra-frontend
+    env_file:
+      - ./frontend/.env
     ports:
       - "3000:3000"
     environment:
